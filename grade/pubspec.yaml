@@ -1,0 +1,35 @@
+name: grade
+description: "A new Flutter project for academic organization."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.10.0 <4.0.0' # Esta é a linha que estava faltando
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Gerenciamento de Estado (MVVM)
+  provider: ^6.1.1
+  # Banco de Dados Local (Performance)
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  
+  # POO: Comparação de objetos e IDs
+  equatable: ^2.0.5
+  uuid: ^4.4.0
+
+  # UI e Fontes
+  google_fonts: ^6.2.1
+  path_provider: ^2.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.8
+  flutter_lints: ^3.0.0
+flutter:
+  uses-material-design: true

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'core/theme/app_theme.dart';
 import 'features/home/view_models/home_view_model.dart';
+import 'features/home/views/home_view.dart';
 
 void main() {
   runApp(
@@ -27,9 +28,7 @@ class GradeApp extends StatelessWidget {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.system, // Segue o tema do celular do usuário
-      home: const Scaffold(
-        body: Center(child: Text('Grade App - Henrique Molinari')),
-      ),
+      home: const HomeView(),
     );
   }
 }

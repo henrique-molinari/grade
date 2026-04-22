@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../view_models/home_view_model.dart';
+import 'package:grade/core/shared_widgets/color_selector.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -80,37 +81,55 @@ class HomeView extends StatelessWidget {
     BuildContext context,
     HomeViewModel viewModel,
   ) {
-    final controller = TextEditingController();
+    // Usamos o controller apenas para o input, mas o dado vai para a VM
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Nova Matéria'),
-        content: TextField(
-          controller: controller,
-          decoration: const InputDecoration(
-            hintText: 'Nome da matéria (ex: Cálculo I)',
+      builder: (context) {
+        // Consumer garante que apenas o conteúdo do diálogo reconstrua ao mudar a cor
+        return Consumer<HomeViewModel>(
+          builder: (context, vm, child) => AlertDialog(
+            backgroundColor: const Color(0xFF1A1A1A),
+            title: const Text(
+              'Nova Matéria',
+              style: TextStyle(color: Colors.white),
+            ),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  onChanged: vm.atualizarNome, // Atualiza a VM a cada tecla
+                  style: const TextStyle(color: Colors.white),
+                  decoration: const InputDecoration(
+                    hintText: 'Nome da matéria',
+                    hintStyle: TextStyle(color: Colors.grey),
+                  ),
+                ),
+                const SizedBox(height: 24),
+                ColorSelector(
+                  selectedColor: vm.corSelecionada,
+                  onColorSelected: vm.selecionarCor, // Chama a lógica da VM
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Cancelar'),
+              ),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: vm.corSelecionada,
+                ),
+                onPressed: () {
+                  vm.salvarMateria();
+                  Navigator.pop(context);
+                },
+                child: const Text('Criar'),
+              ),
+            ],
           ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancelar'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              if (controller.text.isNotEmpty) {
-                // Aqui usamos a cor 0 (vermelha) por enquanto, depois faremos o seletor
-                viewModel.criarMateria(
-                  nome: controller.text,
-                  corHex: 0xFFF44336,
-                );
-                Navigator.pop(context);
-              }
-            },
-            child: const Text('Criar'),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

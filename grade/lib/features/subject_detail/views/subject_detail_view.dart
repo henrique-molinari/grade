@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../view_models/subject_detail_view_model.dart';
 import 'widgets/kanban_column.dart';
-import '../../../data/models/tarefa_model.dart';
+// import '../../../data/models/tarefa_model.dart';
 
 class SubjectDetailView extends StatelessWidget {
   final SubjectDetailViewModel viewModel;

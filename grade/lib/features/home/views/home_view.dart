@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../view_models/home_view_model.dart';
 import 'package:grade/core/shared_widgets/color_selector.dart';
+import 'package:grade/features/subject_detail/view_models/subject_detail_view_model.dart';
+import '../../subject_detail/views/subject_detail_view.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -45,7 +47,14 @@ class HomeView extends StatelessWidget {
                 final materia = viewModel.materias[index];
                 return GestureDetector(
                   onTap: () {
-                    // Futura navegação para o Planner/Kanban da matéria
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => SubjectDetailView(
+                          viewModel: SubjectDetailViewModel(materia: materia),
+                        ),
+                      ),
+                    );
                   },
                   child: Container(
                     decoration: BoxDecoration(

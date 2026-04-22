@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../view_models/subject_detail_view_model.dart';
 import 'widgets/kanban_column.dart';
+import '../../../data/models/tarefa_model.dart';
 
 class SubjectDetailView extends StatelessWidget {
   final SubjectDetailViewModel viewModel;
@@ -37,8 +38,11 @@ class SubjectDetailView extends StatelessWidget {
           body: Consumer<SubjectDetailViewModel>(
             builder: (context, vm, child) => TabBarView(
               children: [
+                // 1. ABA PLANNER (Ainda como placeholder)
                 const Center(child: Text('Em breve: Planner')),
-                // --- ABA KANBAN ---
+
+                // 2. ABA KANBAN
+                // Usamos o SingleChildScrollView horizontal para as colunas não espremerem na tela
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(vertical: 16),
@@ -53,7 +57,9 @@ class SubjectDetailView extends StatelessWidget {
                       KanbanColumn(
                         titulo: 'ESTUDANDO',
                         tarefas: vm.tarefasEstudando,
-                        corDestaque: vm.materia.color,
+                        corDestaque: vm
+                            .materia
+                            .color, // Usa a cor da matéria definida na Home
                       ),
                       KanbanColumn(
                         titulo: 'CONCLUÍDO',
@@ -63,7 +69,42 @@ class SubjectDetailView extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Center(child: Text('Em breve: Notas')),
+
+                // 3. ABA NOTAS (Editor de texto minimalista)
+                Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Builder(
+                    // Usamos um Builder para isolar o escopo do controller
+                    builder: (context) {
+                      // Criamos o controller uma única vez com o valor inicial da VM
+                      final controller = TextEditingController(
+                        text: vm.nota.conteudo,
+                      );
+
+                      return TextField(
+                        controller: controller,
+                        maxLines: null,
+                        expands: true,
+                        textAlignVertical: TextAlignVertical.top,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                        ),
+                        decoration: const InputDecoration(
+                          hintText: 'Comece a escrever seu resumo aqui...',
+                          hintStyle: TextStyle(color: Colors.white24),
+                          border: InputBorder.none,
+                        ),
+                        // MVVM: Enviamos o dado para a ViewModel
+                        onChanged: (text) {
+                          vm.atualizarNota(text);
+                        },
+                      );
+                    },
+                  ),
+                ),
+
+                // 4. ABA EXERCÍCIOS
                 const Center(child: Text('Em breve: Exercícios')),
               ],
             ),

@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
 import '../../../data/models/materia_model.dart';
 import '../../../data/models/tarefa_model.dart';
+import '../../../data/models/nota_model.dart';
 
 class SubjectDetailViewModel extends ChangeNotifier {
   final Materia materia;
   final List<Tarefa> _tarefas = [];
 
+  late Nota _nota;
   // Estado do formulário de nova tarefa (MVVM Estrito)
   String _novoTituloTarefa = '';
 
-  SubjectDetailViewModel({required this.materia});
+  SubjectDetailViewModel({required this.materia}) {
+    // Inicializa a nota vazia no construtor
+    _nota = Nota(materiaId: materia.id, conteudo: '');
+  }
 
   // Getters para filtrar as tarefas por status
   List<Tarefa> get tarefasAFazer =>
@@ -20,6 +25,8 @@ class SubjectDetailViewModel extends ChangeNotifier {
 
   List<Tarefa> get tarefasConcluidas =>
       _tarefas.where((t) => t.status == KanbanStatus.concluido).toList();
+
+  Nota get nota => _nota;
 
   // Atualiza o título na memória da ViewModel enquanto o usuário digita
   void atualizarTituloTarefa(String valor) {
@@ -46,5 +53,12 @@ class SubjectDetailViewModel extends ChangeNotifier {
       _tarefas[index] = tarefa.copyWith(status: novoStatus);
       notifyListeners();
     }
+  }
+
+  // Método para atualizar o texto (MVVM: a View chama isso a cada letra digitada)
+  void atualizarNota(String novoTexto) {
+    _nota = _nota.copyWith(conteudo: novoTexto);
+    // Não usamos notifyListeners() aqui para não fechar o teclado/perder o foco,
+    // a menos que seja necessário atualizar outros componentes da tela.
   }
 }

@@ -14,5 +14,6 @@ O **Grade** é um ecossistema de organização acadêmica desenvolvido para cent
 - Central de resumos (Texto e Áudio).
 - Módulo de exercícios de múltipla escolha.
 
-
+---
+**Desenvolvido por:** Henrique Molinari
 

@@ -10,6 +10,7 @@ const base = itensDaMateria(banco.tentativas, esquemaTentativa, (a, b) =>
 export const repositorioTentativas = {
   /** Da mais recente para a mais antiga. */
   listar: base.listar,
+  excluirInvalidas: base.excluirInvalidos,
   registrar: (
     dados: Omit<Tentativa, 'id' | 'realizadaEm'>,
     agora = new Date(),

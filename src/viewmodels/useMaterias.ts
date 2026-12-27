@@ -1,6 +1,8 @@
 import type { Materia } from '@/models/materia';
 import { pedirPersistencia } from '@/repositories/armazenamento';
 import { repositorioMaterias } from '@/repositories/materias';
+import { repositorioResumos } from '@/repositories/resumos';
+import { descartar } from './rascunhos';
 import { useConsulta } from './useConsulta';
 
 export type DadosMateria = Omit<Materia, 'id'>;
@@ -21,7 +23,14 @@ export function useMaterias() {
       }),
     editar: (id: string, materia: DadosMateria) =>
       gravar(() => repositorioMaterias.atualizar(id, materia)),
-    excluir: (id: string) => gravar(() => repositorioMaterias.excluir(id)),
+    excluir: (id: string) =>
+      gravar(async () => {
+        const resumos = await repositorioResumos.listar(id);
+        await repositorioMaterias.excluir(id);
+        resumos.itens.forEach((resumo) => {
+          descartar(resumo.id);
+        });
+      }),
     apagarInvalidas: () => agir(repositorioMaterias.excluirInvalidas),
   };
 }

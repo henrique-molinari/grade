@@ -111,7 +111,7 @@ const mvvm = [
 ];
 
 export default defineConfig(
-  globalIgnores(['dist', 'coverage', 'playwright-report', 'test-results']),
+  globalIgnores(['docs', 'dist', 'coverage', 'playwright-report', 'test-results']),
   js.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],

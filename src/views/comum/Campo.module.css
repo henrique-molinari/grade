@@ -4,7 +4,9 @@
   gap: var(--espaco-1);
 }
 
-.campo input {
+.campo input,
+.campo select,
+.campo textarea {
   width: 100%;
   min-width: 0;
   min-height: var(--alvo-toque);
@@ -14,4 +16,10 @@
   background: var(--cor-fundo);
   color: var(--cor-texto);
   font: inherit;
+}
+
+.campo textarea {
+  padding-block: var(--espaco-2);
+  line-height: 1.5;
+  resize: vertical;
 }

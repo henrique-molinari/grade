@@ -12,3 +12,7 @@ Cada regra tem um só lugar no código, marcado com o identificador.
 | RN-006 | As alternativas de uma questão são diferentes entre si, sem contar espaços nas pontas. | `src/models/questao.ts` |
 | RN-007 | O bloco do planner termina depois de começar, no mesmo dia. | `src/models/bloco.ts` |
 | RN-008 | Os acertos de uma tentativa não passam do total de questões. | `src/models/tentativa.ts` |
+| RN-009 | Dois horários se sobrepõem quando, no mesmo dia, um começa antes de o outro terminar. É aviso, não impede salvar. | `src/models/bloco.ts` |
+| RN-010 | A semana do planner vai de domingo a sábado, no calendário local. | `src/models/semana.ts` |
+| RN-011 | Cada questão vale um acerto quando a alternativa escolhida é a correta. | `src/models/questao.ts` |
+| RN-012 | O texto de um resumo não substitui o que outra aba gravou depois de a edição começar; a pessoa é avisada e os dois ficam. | `src/models/rascunho.ts` |

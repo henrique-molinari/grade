@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import {
   compararTarefas,
   moverTarefa,
@@ -17,6 +17,7 @@ export function useKanban(materiaId: string) {
   // Posições já escolhidas e ainda não gravadas, para o cartão não voltar ao lugar antigo.
   const [emGravacao, definirEmGravacao] = useState<Tarefa[]>();
   const [aviso, definirAviso] = useState('');
+  const movimentosPendentes = useRef(0);
 
   const tarefas = emGravacao ?? dados?.itens;
 
@@ -40,6 +41,7 @@ export function useKanban(materiaId: string) {
       const movidas = new Map(coluna.map((t) => [t.id, t]));
       definirEmGravacao(tarefas.map((t) => movidas.get(t.id) ?? t).sort(compararTarefas));
       definirAviso('');
+      movimentosPendentes.current += 1;
       await agir(async () => {
         await repositorioTarefas.mover(id, status, posicao);
         const lugar = coluna.findIndex((t) => t.id === id) + 1;
@@ -47,7 +49,9 @@ export function useKanban(materiaId: string) {
           `“${tarefa.titulo}” movida para ${ROTULO_STATUS[status]}, posição ${String(lugar)}.`,
         );
       });
-      definirEmGravacao(undefined);
+      // Só a última gravação devolve a tela ao banco; antes, apagaria um movimento ainda pendente.
+      movimentosPendentes.current -= 1;
+      if (movimentosPendentes.current === 0) definirEmGravacao(undefined);
     },
   };
 }

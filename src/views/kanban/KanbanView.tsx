@@ -10,7 +10,7 @@ import {
   useSensors,
 } from '@dnd-kit/core';
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useOutletContext } from 'react-router';
 import type { Materia } from '@/models/materia';
 import { ROTULO_STATUS, STATUS_TAREFA, type Tarefa } from '@/models/tarefa';
@@ -51,13 +51,13 @@ export function KanbanView() {
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
 
-  // Mover pelos botões recria o cartão em outro lugar; o foco volta para ele depois.
-  const focar = useRef<string>(undefined);
+  // Mover pelos botões recria o cartão em outro lugar; o foco volta para ele depois. O pedido é
+  // estado para entrar no mesmo desenho do movimento; numa ref, um efeito ainda pendente do
+  // desenho anterior o gastaria no cartão antigo.
+  const [focar, definirFocar] = useState<{ id: string }>();
   useEffect(() => {
-    if (!focar.current) return;
-    document.getElementById(idDoSeletor(focar.current))?.focus();
-    focar.current = undefined;
-  }, [aviso]);
+    if (focar) document.getElementById(idDoSeletor(focar.id))?.focus();
+  }, [focar]);
 
   if (erro) return <Mensagem titulo="Não foi possível abrir as tarefas.">{erro}</Mensagem>;
   if (!tarefas) return <p>Carregando…</p>;
@@ -112,7 +112,7 @@ export function KanbanView() {
                     posicao={posicao}
                     total={coluna.length}
                     aoMover={(destino, lugar) => {
-                      focar.current = tarefa.id;
+                      definirFocar({ id: tarefa.id });
                       void mover(tarefa.id, destino, lugar);
                     }}
                     aoEditar={() => {

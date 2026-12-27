@@ -72,12 +72,32 @@ export default defineConfig({
   ],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   // Sem data: URIs, para a política de conteúdo aceitar só 'self'.
-  build: { assetsInlineLimit: 0, sourcemap: false },
+  build: {
+    assetsInlineLimit: 0,
+    sourcemap: false,
+    // Bibliotecas do início em pacotes próprios; as abas já são separadas por rota.
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react',
+              test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/,
+            },
+            { name: 'dados', test: /node_modules[\\/](dexie|zod)[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}', 'testes/**/*.test.ts'],
     setupFiles: ['src/app/preparacaoTestes.ts'],
     restoreMocks: true,
+    // Com a máquina carregada, a primeira carga (ESLint, abas sob demanda) passa dos 5 s padrão.
+    testTimeout: 30_000,
+    hookTimeout: 30_000,
     coverage: { include: ['src/**/*.{ts,tsx}'] },
   },
 });

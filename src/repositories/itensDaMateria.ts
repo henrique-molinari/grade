@@ -25,6 +25,13 @@ export function itensDaMateria<T extends ItemDaMateria>(
         ),
       ),
 
+    /** undefined quando não existe; erro "dadoInvalido" quando o registro está corrompido. */
+    obter: (id: string): Promise<T | undefined> =>
+      executar(async () => {
+        const registro = await tabela.get(id);
+        return registro && esquema.parse(registro);
+      }),
+
     criar: (dados: Omit<T, 'id'>): Promise<T> =>
       executar(() =>
         // RN-004, na mesma transação: evita item órfão se outra aba excluir a matéria.

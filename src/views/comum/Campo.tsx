@@ -12,3 +12,23 @@ export function Campo({ rotulo, ...entrada }: Props) {
     </div>
   );
 }
+
+export function AreaTexto({ rotulo, ...area }: ComponentProps<'textarea'> & { rotulo: string }) {
+  const id = useId();
+  return (
+    <div className={estilos.campo}>
+      <label htmlFor={id}>{rotulo}</label>
+      <textarea id={id} {...area} />
+    </div>
+  );
+}
+
+export function Selecao({ rotulo, ...selecao }: ComponentProps<'select'> & { rotulo: string }) {
+  const id = useId();
+  return (
+    <div className={estilos.campo}>
+      <label htmlFor={id}>{rotulo}</label>
+      <select id={id} {...selecao} />
+    </div>
+  );
+}

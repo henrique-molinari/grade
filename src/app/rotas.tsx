@@ -1,10 +1,17 @@
+import type { ComponentType } from 'react';
 import { Navigate, type RouteObject } from 'react-router';
 import { Estrutura } from '@/views/comum/Estrutura';
 import { ErroInesperadoView } from '@/views/erro/ErroInesperadoView';
 import { PaginaNaoEncontradaView } from '@/views/erro/PaginaNaoEncontradaView';
 import { InicioView } from '@/views/inicio/InicioView';
-import { KanbanView } from '@/views/kanban/KanbanView';
 import { MateriaView } from '@/views/materia/MateriaView';
+
+/** Cada aba é um pacote à parte, baixado ao abrir (e guardado para uso offline). */
+const aba = (path: string, carregar: () => Promise<ComponentType>): RouteObject => ({
+  path,
+  lazy: async () => ({ Component: await carregar() }),
+  HydrateFallback: () => <p>Carregando…</p>,
+});
 
 export const rotas: RouteObject[] = [
   {
@@ -18,7 +25,13 @@ export const rotas: RouteObject[] = [
         element: <MateriaView />,
         children: [
           { index: true, element: <Navigate to="kanban" replace /> },
-          { path: 'kanban', element: <KanbanView /> },
+          aba('planner', async () => (await import('@/views/planner/PlannerView')).PlannerView),
+          aba('kanban', async () => (await import('@/views/kanban/KanbanView')).KanbanView),
+          aba('resumos', async () => (await import('@/views/resumos/ResumosView')).ResumosView),
+          aba(
+            'exercicios',
+            async () => (await import('@/views/exercicios/ExerciciosView')).ExerciciosView,
+          ),
         ],
       },
       { path: '*', element: <PaginaNaoEncontradaView /> },

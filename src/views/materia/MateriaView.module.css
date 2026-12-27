@@ -8,6 +8,7 @@
 
 .abas {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--espaco-2);
   margin-block: var(--espaco-3) var(--espaco-4);
   border-bottom: 1px solid var(--cor-borda);
@@ -17,7 +18,7 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--alvo-toque);
-  padding-inline: var(--espaco-4);
+  padding-inline: var(--espaco-2);
   border-bottom: 3px solid transparent;
   text-decoration: none;
 }

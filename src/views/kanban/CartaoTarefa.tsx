@@ -1,5 +1,6 @@
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { dataCurta } from '@/models/semana';
 import { ROTULO_STATUS, STATUS_TAREFA, type StatusTarefa, type Tarefa } from '@/models/tarefa';
 import botoes from '@/views/comum/Botao.module.css';
 import estilos from './Kanban.module.css';
@@ -11,11 +12,6 @@ interface Props {
   aoMover: (status: StatusTarefa, posicao: number) => void;
   aoEditar: () => void;
   aoExcluir: () => void;
-}
-
-/** AAAA-MM-DD em DD/MM/AAAA, sem passar por Date para o fuso não mudar o dia. */
-function dataCurta(dia: string): string {
-  return dia.split('-').reverse().join('/');
 }
 
 export function idDoSeletor(tarefaId: string): string {

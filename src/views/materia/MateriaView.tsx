@@ -8,7 +8,12 @@ import estilos from './MateriaView.module.css';
 import { MateriaNaoEncontradaView } from './MateriaNaoEncontradaView';
 
 /** Só entram aqui as abas que já funcionam. */
-const ABAS = [{ caminho: 'kanban', rotulo: 'Kanban' }];
+const ABAS = [
+  { caminho: 'planner', rotulo: 'Planner' },
+  { caminho: 'kanban', rotulo: 'Kanban' },
+  { caminho: 'resumos', rotulo: 'Resumos' },
+  { caminho: 'exercicios', rotulo: 'Exercícios' },
+];
 
 export function MateriaView() {
   const { materiaId = '' } = useParams();

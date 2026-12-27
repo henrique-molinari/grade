@@ -89,8 +89,8 @@ export function InicioView() {
           aoFechar={fechar}
         >
           <p>
-            “{janela.materia.nome}” e tudo que é dela, como as tarefas do kanban, serão excluídos.
-            Não dá para desfazer.
+            “{janela.materia.nome}” e tudo que é dela (tarefas, horários, resumos e exercícios)
+            serão excluídos. Não dá para desfazer.
           </p>
         </Dialogo>
       )}

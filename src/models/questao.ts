@@ -26,3 +26,15 @@ export const esquemaQuestao = z
   });
 
 export type Questao = z.infer<typeof esquemaQuestao>;
+
+/** Posição escolhida em cada questão, pelo id. */
+export type Respostas = Readonly<Record<string, number>>;
+
+/** RN-011: cada questão vale um acerto quando a alternativa escolhida é a correta. */
+export function acertou(questao: Questao, respostas: Respostas): boolean {
+  return respostas[questao.id] === questao.correta;
+}
+
+export function contarAcertos(questoes: Questao[], respostas: Respostas): number {
+  return questoes.filter((questao) => acertou(questao, respostas)).length;
+}

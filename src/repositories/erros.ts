@@ -7,6 +7,14 @@ const MENSAGENS = {
   dadoInvalido: 'Os dados são inválidos.',
   naoEncontrado: 'Este item não existe mais.',
   materiaInexistente: 'Esta matéria não existe mais.',
+  formatoAudio: 'O conteúdo do arquivo não é um áudio no formato informado.',
+  limiteAudio: 'Os áudios guardados chegariam a mais de 200 MB. Exclua algum antes de continuar.',
+  copiaInvalida: 'Este arquivo não é uma cópia válida do Grade.',
+  copiaGrande: 'O arquivo passa do limite de 320 MB.',
+  exportacaoGrande:
+    'A cópia não foi gerada: passaria de 320 MB e não poderia ser importada. Exclua áudios ou resumos e exporte de novo.',
+  exportacaoComRegistrosDemais:
+    'A cópia não foi gerada: há registros demais de um mesmo tipo e ela não poderia ser importada.',
   desconhecido: 'Não foi possível concluir a operação. Tente de novo.',
 } as const;
 

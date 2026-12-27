@@ -16,3 +16,6 @@ Cada regra tem um só lugar no código, marcado com o identificador.
 | RN-010 | A semana do planner vai de domingo a sábado, no calendário local. | `src/models/semana.ts` |
 | RN-011 | Cada questão vale um acerto quando a alternativa escolhida é a correta. | `src/models/questao.ts` |
 | RN-012 | O texto de um resumo não substitui o que outra aba gravou depois de a edição começar; a pessoa é avisada e os dois ficam. | `src/models/rascunho.ts` |
+| RN-013 | O áudio só é aceito quando o começo do arquivo é do formato declarado. | `src/models/audio.ts` |
+| RN-014 | Cada áudio tem até 50 MB e 4 horas; todos somados, até 200 MB, com aviso a partir de 80%. | `src/models/audio.ts` |
+| RN-015 | A importação grava tudo numa transação e só substitui o que já existe quando a pessoa pede; nada é apagado. | `src/repositories/copia.ts` |

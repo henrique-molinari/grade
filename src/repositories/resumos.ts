@@ -4,6 +4,7 @@ import { banco } from './banco';
 import { ErroPersistencia, executar } from './erros';
 import { itensDaMateria } from './itensDaMateria';
 import { compararTexto } from './leitura';
+import { repositorioRascunhos } from './rascunhosLocais';
 
 const base = itensDaMateria(banco.resumos, esquemaResumo, (a, b) =>
   compararTexto(a.titulo, b.titulo),
@@ -11,6 +12,12 @@ const base = itensDaMateria(banco.resumos, esquemaResumo, (a, b) =>
 
 export const repositorioResumos = {
   ...base,
+
+  limparCopiasOrfas: (): Promise<void> =>
+    executar(async () => {
+      const ids = await banco.resumos.toCollection().primaryKeys();
+      repositorioRascunhos.removerOrfas(new Set(ids));
+    }),
 
   /** RN-012: grava o texto, a não ser que outra aba o tenha mudado; aí devolve null. */
   salvarTexto: (

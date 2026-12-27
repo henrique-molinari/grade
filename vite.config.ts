@@ -9,6 +9,8 @@ const politicaDeConteudo = [
   "script-src 'self'",
   "style-src 'self'",
   "img-src 'self'",
+  // Só para ouvir os áudios guardados.
+  'media-src blob:',
   "font-src 'self'",
   "connect-src 'self'",
   "manifest-src 'self'",

@@ -15,8 +15,8 @@ type Janela = { tipo: 'criar' } | { tipo: 'editar' | 'excluir'; materia: Materia
 
 export function InicioView() {
   useTituloPagina();
-  const { materias, invalidas, erro, falha, criar, editar, excluir, apagarInvalidas } =
-    useMaterias();
+  const doInicio = useMaterias();
+  const { materias, invalidas, erro, falha, criar, editar, excluir, apagarInvalidas } = doInicio;
   const [janela, definirJanela] = useState<Janela>();
   const fechar = () => {
     definirJanela(undefined);
@@ -44,7 +44,11 @@ export function InicioView() {
           {falha}
         </p>
       )}
-      <RegistrosInvalidos quantidade={invalidas} aoApagar={apagarInvalidas} />
+      <RegistrosInvalidos
+        quantidade={invalidas}
+        itensLigados={doInicio.itensDasInvalidas}
+        aoApagar={apagarInvalidas}
+      />
       {materias.length === 0 ? (
         <Mensagem titulo="Nenhuma matéria cadastrada.">
           <p>Crie a primeira para começar.</p>
@@ -89,8 +93,8 @@ export function InicioView() {
           aoFechar={fechar}
         >
           <p>
-            “{janela.materia.nome}” e tudo que é dela (tarefas, horários, resumos e exercícios)
-            serão excluídos. Não dá para desfazer.
+            “{janela.materia.nome}” e tudo que é dela (tarefas, horários, resumos, áudios e
+            exercícios) serão excluídos. Não dá para desfazer.
           </p>
         </Dialogo>
       )}

@@ -35,6 +35,7 @@
 .faixa {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   padding-block: var(--espaco-2);
 }
 
@@ -47,6 +48,17 @@
   font-weight: 700;
   letter-spacing: 0.2em;
   text-decoration: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--alvo-toque);
+  min-height: var(--alvo-toque);
+}
+
+.link[aria-current='page'] {
+  font-weight: 700;
 }
 
 .conteudo {

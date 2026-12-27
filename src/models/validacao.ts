@@ -21,6 +21,10 @@ export const LIMITES = {
   nomeAudio: 120,
   bytesAudio: 50 * 1024 * 1024,
   segundosAudio: 4 * 60 * 60,
+  /** Todos os áudios somados; a cópia exportada precisa caber em bytesCopia. */
+  bytesAudioTotal: 200 * 1024 * 1024,
+  bytesCopia: 320 * 1024 * 1024,
+  registrosPorTipoNaCopia: 100_000,
 } as const;
 
 export const esquemaId = z.uuid('Identificador inválido.');

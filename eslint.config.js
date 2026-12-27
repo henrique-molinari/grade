@@ -84,14 +84,14 @@ const mvvm = [
   camada('models', {
     proibidos: [
       camadas('repositories', 'viewmodels', 'views', 'app', 'styles'),
-      pacotes('react', 'react-dom', 'react-router', 'zustand', 'dexie'),
+      pacotes('react', 'react-dom', 'react-router', 'dexie'),
     ],
     mensagem: 'Model não importa nada da aplicação.',
   }),
   camada('repositories', {
     proibidos: [
       camadas('viewmodels', 'views', 'app', 'styles'),
-      pacotes('react', 'react-dom', 'react-router', 'zustand'),
+      pacotes('react', 'react-dom', 'react-router'),
     ],
     mensagem: 'Repositório só conhece models e o banco.',
   }),
@@ -104,7 +104,7 @@ const mvvm = [
   }),
   // A view pode importar models (tipos e constantes); dados e ações vêm do viewmodel.
   camada('views', {
-    proibidos: [camadas('repositories', 'app'), pacotes('dexie', 'zustand')],
+    proibidos: [camadas('repositories', 'app'), pacotes('dexie')],
     mensagem: 'View não acessa repositório, banco nem store: use o viewmodel.',
   }),
   { files: ['src/{models,viewmodels,views,app}/**/*.{ts,tsx}'], rules: semArmazenamentoDireto },

@@ -1,0 +1,48 @@
+.gravador,
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-3);
+  align-items: center;
+}
+
+.gravador {
+  margin-bottom: var(--espaco-3);
+}
+
+.gravador button[aria-disabled='true'] {
+  opacity: 0.5;
+}
+
+.uso {
+  margin-bottom: var(--espaco-3);
+  color: var(--cor-texto-secundario);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.audio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  padding: var(--espaco-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-cartao);
+  overflow-wrap: anywhere;
+}
+
+.audio h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.audio audio {
+  width: 100%;
+}

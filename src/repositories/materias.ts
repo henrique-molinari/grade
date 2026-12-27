@@ -40,18 +40,35 @@ export const repositorioMaterias = {
   excluir: (id: string): Promise<void> =>
     executar(() => banco.transaction('rw', banco.tables, () => excluirComItens([id]))),
 
+  /** Quantos itens seriam apagados junto com os registros corrompidos. */
+  contarItensDasInvalidas: (): Promise<number> =>
+    executar(() =>
+      banco.transaction('r', banco.tables, async () => {
+        const chaves = await chavesInvalidas();
+        let total = 0;
+        for (const tabela of banco.tables) {
+          if (tabela.name !== banco.materias.name) {
+            total += await tabela.where('materiaId').anyOf(chaves).count();
+          }
+        }
+        return total;
+      }),
+    ),
+
   /** Apaga os registros corrompidos, que não aparecem na lista, e tudo que é deles (RN-001). */
   excluirInvalidas: (): Promise<void> =>
     executar(() =>
       banco.transaction('rw', banco.tables, async () => {
-        const chaves = await banco.materias
-          .toCollection()
-          .filter((registro) => !esquemaMateria.safeParse(registro).success)
-          .primaryKeys();
-        await excluirComItens(chaves);
+        await excluirComItens(await chavesInvalidas());
       }),
     ),
 };
+
+const chavesInvalidas = () =>
+  banco.materias
+    .toCollection()
+    .filter((registro) => !esquemaMateria.safeParse(registro).success)
+    .primaryKeys();
 
 /** Só dentro de uma transação que abrange todas as tabelas. */
 async function excluirComItens(ids: string[]): Promise<void> {

@@ -61,6 +61,20 @@ export const repositorioRascunhos = {
     }
   },
 
+  /** Apaga as cópias de resumos que não existem mais. */
+  removerOrfas(resumosExistentes: ReadonlySet<string>): void {
+    try {
+      for (const chave of Object.keys(localStorage)) {
+        const [resumoId = ''] = chave.slice(PREFIXO.length).split(':');
+        if (chave.startsWith(PREFIXO) && !resumosExistentes.has(resumoId)) {
+          localStorage.removeItem(chave);
+        }
+      }
+    } catch {
+      // Armazenamento bloqueado: não há cópia a apagar.
+    }
+  },
+
   removerDoResumo(resumoId: string): void {
     try {
       for (const chave of chavesDo(resumoId)) localStorage.removeItem(chave);

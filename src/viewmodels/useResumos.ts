@@ -26,6 +26,10 @@ export function useResumos(materiaId: string) {
       }),
     /** Saída de um conflito entre abas, sem perder nenhum dos textos. */
     guardarCopia: (id: string, titulo: string) => agir(() => separarCopia(id, materiaId, titulo)),
-    apagarInvalidos: () => agir(() => repositorioResumos.excluirInvalidos(materiaId)),
+    apagarInvalidos: () =>
+      agir(async () => {
+        await repositorioResumos.excluirInvalidos(materiaId);
+        await repositorioResumos.limparCopiasOrfas();
+      }),
   };
 }

@@ -14,7 +14,6 @@ Dependências diretas, com versão fixada. Fonte: `package-lock.json` (2026-12-2
 | react-dom | 19.3.1 | MIT |
 | react-router | 8.5.5 | MIT |
 | zod | 4.6.7 | MIT |
-| zustand | 5.1.0 | MIT |
 
 O build também inclui código do Workbox (MIT) no service worker e do scheduler (MIT), usado pelo react-dom.
 
@@ -54,7 +53,7 @@ Total no lockfile, contando as variantes opcionais por sistema operacional:
 
 | Licença | Pacotes |
 |---|---|
-| MIT | 481 |
+| MIT | 480 |
 | Apache-2.0 | 40 |
 | ISC | 16 |
 | MPL-2.0 | 12 |

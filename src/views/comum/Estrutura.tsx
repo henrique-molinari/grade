@@ -1,4 +1,4 @@
-import { Link, Outlet } from 'react-router';
+import { Link, NavLink, Outlet } from 'react-router';
 import { AvisoAtualizacao } from './AvisoAtualizacao';
 import estilos from './Estrutura.module.css';
 import { Logo } from './Logo';
@@ -15,6 +15,11 @@ export function Estrutura() {
             <Logo />
             <span>GRADE</span>
           </Link>
+          <nav aria-label="Principal">
+            <NavLink className={estilos.link ?? ''} to="/dados">
+              Dados
+            </NavLink>
+          </nav>
         </div>
       </header>
       <main id="conteudo" tabIndex={-1} className={estilos.conteudo}>

@@ -64,5 +64,6 @@ export function useConsulta<T>(consulta: () => Promise<T>) {
     falha,
     gravar,
     agir,
+    recarregar,
   };
 }

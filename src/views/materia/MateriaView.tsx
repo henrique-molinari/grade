@@ -12,6 +12,7 @@ const ABAS = [
   { caminho: 'planner', rotulo: 'Planner' },
   { caminho: 'kanban', rotulo: 'Kanban' },
   { caminho: 'resumos', rotulo: 'Resumos' },
+  { caminho: 'audios', rotulo: 'Áudios' },
   { caminho: 'exercicios', rotulo: 'Exercícios' },
 ];
 

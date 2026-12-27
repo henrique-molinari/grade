@@ -24,6 +24,7 @@ interface Props {
 export function Dialogo({ titulo, confirmar, aoConfirmar, aoFechar, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const enviando = useRef(false);
+  const alterado = useRef(false);
   const [erro, definirErro] = useState<string | null>(null);
   const idTitulo = useId();
 
@@ -31,8 +32,20 @@ export function Dialogo({ titulo, confirmar, aoConfirmar, aoFechar, children }: 
   useLayoutEffect(() => {
     const dialogo = ref.current;
     dialogo?.showModal();
+    // Outra aba pode pedir a atualização do aplicativo: não perder o que está digitado.
+    const segurar = (evento: BeforeUnloadEvent) => {
+      if (alterado.current) evento.preventDefault();
+    };
+    window.addEventListener('beforeunload', segurar);
     return () => {
+      window.removeEventListener('beforeunload', segurar);
       dialogo?.close();
+      // Se quem abriu a janela deixou de existir (item excluído), o foco vai para o conteúdo.
+      setTimeout(() => {
+        if (document.activeElement === document.body) {
+          document.getElementById('conteudo')?.focus();
+        }
+      });
     };
   }, []);
 
@@ -63,6 +76,9 @@ export function Dialogo({ titulo, confirmar, aoConfirmar, aoFechar, children }: 
       <form
         className={estilos.formulario}
         noValidate
+        onInput={() => {
+          alterado.current = true;
+        }}
         onSubmit={(evento) => {
           void enviar(evento);
         }}

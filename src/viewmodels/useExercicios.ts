@@ -26,6 +26,19 @@ export function useExercicios(materiaId: string) {
   const { dados, erro, falha, gravar, agir } = useConsulta(consulta);
   const [pratica, definirPratica] = useState<Pratica>();
   const [incompleta, definirIncompleta] = useState(false);
+  const [naoRegistrado, definirNaoRegistrado] = useState<{
+    total: number;
+    acertos: number;
+    mensagem: string;
+  }>();
+
+  const registrar = async (total: number, acertos: number) => {
+    definirNaoRegistrado(undefined);
+    const mensagem = await gravar(() =>
+      repositorioTentativas.registrar({ materiaId, total, acertos }),
+    );
+    if (mensagem) definirNaoRegistrado({ total, acertos, mensagem });
+  };
 
   const praticar = () => {
     if (!dados) return;
@@ -45,6 +58,11 @@ export function useExercicios(materiaId: string) {
     erro,
     falha,
     pratica,
+    /** Resultado corrigido que não pôde ser guardado. */
+    naoRegistrado: naoRegistrado?.mensagem,
+    registrarDeNovo: () => {
+      if (naoRegistrado) void registrar(naoRegistrado.total, naoRegistrado.acertos);
+    },
     /** Pediram a correção com questão sem resposta. */
     incompleta,
     praticar,
@@ -66,9 +84,7 @@ export function useExercicios(materiaId: string) {
       }
       const acertos = contarAcertos(questoes, respostas);
       definirPratica({ ...pratica, acertos });
-      void agir(() =>
-        repositorioTentativas.registrar({ materiaId, total: questoes.length, acertos }),
-      );
+      void registrar(questoes.length, acertos);
     },
     criar: (questao: DadosQuestao) =>
       gravar(() => repositorioQuestoes.criar({ ...questao, materiaId })),

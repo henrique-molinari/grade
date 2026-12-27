@@ -37,6 +37,14 @@ export function ExerciciosView() {
           {exercicios.falha}
         </p>
       )}
+      {exercicios.naoRegistrado && (
+        <div role="alert" className={lista.alerta}>
+          <p>O resultado não foi guardado. {exercicios.naoRegistrado}</p>
+          <button type="button" className={botoes.secundario} onClick={exercicios.registrarDeNovo}>
+            Tentar registrar de novo
+          </button>
+        </div>
+      )}
       <RegistrosInvalidos
         quantidade={exercicios.questoesInvalidas}
         aoApagar={exercicios.apagarQuestoesInvalidas}

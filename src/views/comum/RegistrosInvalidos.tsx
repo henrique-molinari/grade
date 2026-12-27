@@ -5,11 +5,13 @@ import estilos from './Lista.module.css';
 
 interface Props {
   quantidade: number;
+  /** Itens que serão apagados junto, quando houver. */
+  itensLigados?: number;
   aoApagar: () => Promise<void>;
 }
 
 /** Avisa que há registros corrompidos, fora da lista, e permite apagá-los. */
-export function RegistrosInvalidos({ quantidade, aoApagar }: Props) {
+export function RegistrosInvalidos({ quantidade, itensLigados = 0, aoApagar }: Props) {
   const [confirmando, definirConfirmando] = useState(false);
   if (quantidade === 0) return null;
 
@@ -47,6 +49,8 @@ export function RegistrosInvalidos({ quantidade, aoApagar }: Props) {
               : `${String(quantidade)} registros corrompidos serão apagados, junto com os itens ligados a eles.`}{' '}
             Não dá para desfazer.
           </p>
+          {itensLigados > 0 && <p>Itens ligados que também serão apagados: {itensLigados}.</p>}
+          <p>Para guardar uma cópia antes, cancele e use Dados, Exportar todos os dados.</p>
         </Dialogo>
       )}
     </div>

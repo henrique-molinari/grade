@@ -15,7 +15,7 @@ Planner de estudos que reúne matérias, tarefas e materiais num lugar só, cont
 Planner por matéria, kanban, resumos em texto e áudio, exercícios de múltipla escolha, funcionamento offline com dados locais, visual preto e branco com 10 cores para as matérias.
 
 ## Como é
-- Roda inteiro no navegador, sem servidor, conta de usuário ou telemetria. Os dados ficam no próprio aparelho, no IndexedDB, pelo banco local do M1; as telas ainda não os usam.
+- Roda inteiro no navegador, sem servidor, conta de usuário ou telemetria. Os dados ficam no próprio aparelho, no IndexedDB, pelo banco local do M1, e as telas de matérias, kanban, resumos, planner e exercícios gravam nele.
 - Instalável e disponível offline depois da primeira visita.
 - Identidade visual a partir dos logos em `assets/logos/` (preto e branco); os originais estão cortados no topo e foram usados como estão.
 - Licença proprietária (`LICENSE`); falhas de segurança são reportadas conforme `SECURITY.md`.

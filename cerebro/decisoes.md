@@ -53,3 +53,18 @@ O arraste usa `@dnd-kit/core`, `sortable` e `utilities`, versões fixas e licen�
 
 ## Texto do estado vazio (M2)
 Sem matérias, a tela diz "Crie a primeira para começar." e tem o botão "Nova matéria". O protótipo dizia "Toque no + para começar.", mas a barra não tem mais o botão "+", e o botão é o mesmo com toque ou mouse. Ver [[m2-materias]].
+
+## Cópia local do rascunho em localStorage (M4)
+O IndexedDB é assíncrono, e a página pode fechar antes de a transação terminar. Por isso o texto ainda não gravado também vai, de forma síncrona, para `localStorage` (`src/repositories/rascunhosLocais.ts`), validado com Zod. A cópia é apagada depois que a gravação termina e quando o resumo ou a matéria é excluído. Motivo: a gravação só no `beforeunload` falhou numa verificação de ponta a ponta (texto perdido ao recarregar). Alternativas não adotadas: gravar só no IndexedDB (perde texto se a página fecha antes); confiar só em `beforeunload` (não é confiável em celular). O custo é o limite de tamanho do `localStorage`: se a cópia não cabe, a saída pede confirmação. Ver [[m4-resumos]].
+
+## Conflito entre abas: o texto não sobrescreve (M4, RN-012)
+O resumo guarda `atualizadoEm`. Uma gravação só troca o texto se o registro ainda for o de onde a edição partiu (ou o que ela mesma enviou). Se outra aba gravou antes, a edição vira conflito: a tela avisa, e a pessoa pode guardar o texto desta aba em um resumo novo. Nenhum texto se perde, e a escolha fica com a pessoa. Antes da correção, a última gravação vencia e apagava o trabalho de outra aba sem aviso; a revisão de segurança apontou isso como média. Não há registro de outra opção avaliada. O teste de RN-012 está em `src/app/resumos.test.tsx`. Ver [[m4-resumos]].
+
+## Abas carregadas sob demanda (M4 a M6)
+Cada aba do planner, kanban, resumos e exercícios vira um pacote próprio, baixado ao abrir (`lazy` em `src/app/rotas.tsx`), e React e os dados ficam em pacotes separados (`vite.config.ts`). Motivo: manter o pacote inicial pequeno. Com a divisão, o build não dá aviso de 500 kB (maior pacote de 315 kB). Não há registro de outra opção avaliada. Os pacotes de aba ficam guardados para uso offline pelo service worker. Ver [[arquitetura-mvvm]].
+
+## Semana do planner de domingo a sábado (M5, RN-010)
+A semana começa no domingo, no calendário local, e a conta de datas usa texto `AAAA-MM-DD` sem depender do fuso (`src/models/semana.ts`). Não há registro de outra opção avaliada. A sobreposição de blocos é só aviso, não impede salvar (RN-009). Ver [[m5-planner]].
+
+## Acertos de exercícios sem campo gravado (M6, RN-011)
+O total de acertos é calculado pelas respostas e pelas questões, com a mesma função (`acertou`) nas duas telas. Não há registro de outra opção avaliada. Ver [[m6-exercicios]].

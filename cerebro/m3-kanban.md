@@ -35,7 +35,7 @@ Commits na branch `development`: `d02f8f0` (quadro kanban, dividido com o [[m2-m
 - Segurança: nenhuma crítica, alta ou média. A baixa sobre o movimento sem esquema foi corrigida.
 
 ## Achados abertos
-- Dois movimentos seguidos: o fim do primeiro pode limpar a posição do segundo, e o cartão voltar por um instante (baixa). Visto só na leitura, não reproduzido. Tratar antes de M4, com teste que reproduza antes de corrigir.
+- Dois movimentos seguidos (baixa): o fim do primeiro podia limpar a posição do segundo. Corrigido em `1ef983e` (`useKanban`), com o ponta a ponta de arraste repetido 80 de 80 vezes. Falta teste que reproduza o caso isoladamente.
 
 ## Não verificado
 - Arraste por toque em aparelho real: o ponta a ponta usa mouse, inclusive no perfil de celular.

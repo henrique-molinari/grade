@@ -18,6 +18,6 @@ Ponto de entrada das notas da Grade. Comece por [[estado]].
 - Contratos: [[contratos]]
 - Dependências: [[dependencias]]
 - Glossário: [[glossario]]
-- Módulos: [[m0-fundacao]], [[m1-persistencia]], [[m2-materias]], [[m3-kanban]]
+- Módulos: [[m0-fundacao]], [[m1-persistencia]], [[m2-materias]], [[m3-kanban]], [[m4-resumos]], [[m5-planner]], [[m6-exercicios]]
 
 Em caso de diferença entre uma nota e o código, vale o código.

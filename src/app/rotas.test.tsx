@@ -45,14 +45,14 @@ describe('rotas', () => {
     expect(document.title).toBe('Página não encontrada | Grade');
   });
 
-  it('abre a matéria no kanban, com as quatro abas', async () => {
+  it('abre a matéria no kanban, com as cinco abas', async () => {
     const materia = await repositorioMaterias.criar({ nome: 'Cálculo', cor: '#3F51B5' });
     const roteador = abrir(`/materias/${materia.id}`);
     const navegacao = await screen.findByRole('navigation', { name: 'Seções da matéria' });
     await waitFor(() => {
       expect(roteador.state.location.pathname).toBe(`/materias/${materia.id}/kanban`);
     });
-    expect(within(navegacao).getAllByRole('link')).toHaveLength(4);
+    expect(within(navegacao).getAllByRole('link')).toHaveLength(5);
     await repositorioMaterias.excluir(materia.id);
   });
 

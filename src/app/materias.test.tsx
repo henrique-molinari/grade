@@ -6,6 +6,7 @@ import { banco } from '@/repositories/banco';
 import { repositorioMaterias } from '@/repositories/materias';
 import { repositorioTarefas } from '@/repositories/tarefas';
 import { rotas } from './rotas';
+import { contarCopias, gravarCopiaCrua } from '@/repositories/apoioTestesRascunhos';
 
 vi.mock('virtual:pwa-register/react', () => ({
   useRegisterSW: () => ({ needRefresh: [false, vi.fn()], updateServiceWorker: vi.fn() }),
@@ -133,5 +134,39 @@ describe('matérias', () => {
     expect(screen.getByRole('link', { name: 'Kanban' })).toHaveAttribute('aria-current', 'page');
     expect(screen.queryByRole('button', { name: 'Nova matéria' })).not.toBeInTheDocument();
     expect(document.title).toBe('Química | Grade');
+  });
+});
+
+describe('formulário aberto', () => {
+  const seguraASaida = () => {
+    const evento = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(evento);
+    return evento.defaultPrevented;
+  };
+
+  it('só segura a saída depois de algo digitado, e solta ao fechar', async () => {
+    abrir();
+    await clicar('Nova matéria');
+    expect(seguraASaida()).toBe(false);
+    await userEvent.type(screen.getByLabelText('Nome da matéria'), 'Física');
+    expect(seguraASaida()).toBe(true);
+    await clicar('Cancelar');
+    await semDialogo();
+    expect(seguraASaida()).toBe(false);
+  });
+});
+
+describe('cópias órfãs', () => {
+  it('apagar matérias corrompidas apaga também os rascunhos locais delas', async () => {
+    await banco.materias.add({ id: 'ruim', nome: '' } as never);
+    await banco.resumos.add({ id: 'r1', materiaId: 'ruim' } as never);
+    gravarCopiaCrua('grade:rascunho:r1:aba', '{"texto":"x"}');
+    abrir();
+    await clicar('Apagar corrompidos');
+    expect(screen.getByRole('dialog')).toHaveTextContent('também serão apagados: 1.');
+    await userEvent.click(within(screen.getByRole('dialog')).getByText('Apagar'));
+    await vi.waitFor(() => {
+      expect(contarCopias()).toBe(0);
+    });
   });
 });

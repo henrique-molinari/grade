@@ -40,6 +40,27 @@ beforeEach(async () => {
 });
 
 describe('resumos', () => {
+  it('apagar resumos corrompidos apaga os rascunhos órfãos e mantém os outros', async () => {
+    const { id } = await criar('Limites');
+    await banco.resumos.add({ id: 'ruim', materiaId } as never);
+    deixarCopia({ resumoId: id, texto: 'de um que existe', base: null, enviado: null });
+    gravarCopiaCrua('grade:rascunho:ruim:aba', '{"texto":"do corrompido"}');
+    gravarCopiaCrua('grade:rascunho:sumido:aba', '{"texto":"de um excluído"}');
+    abrirAba(materiaId, 'resumos');
+    await clicar('Apagar corrompidos');
+    await clicar('Apagar');
+
+    await waitFor(() => {
+      expect(textosDasCopias()).not.toContain('do corrompido');
+      expect(textosDasCopias()).not.toContain('de um excluído');
+    });
+    expect(await banco.resumos.count()).toBe(1);
+    // A cópia do resumo que existe não se perde: a tela a retoma e grava.
+    await waitFor(async () => {
+      expect(await gravados()).toEqual([['Limites', 'de um que existe']]);
+    });
+  });
+
   it('cria vários, renomeia e exclui com confirmação', async () => {
     abrirAba(materiaId, 'resumos');
     await clicar('Novo resumo');

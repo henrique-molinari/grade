@@ -14,3 +14,5 @@ export const textosDasCopias = () =>
   Object.keys(localStorage)
     .filter((chave) => chave.startsWith('grade:rascunho:'))
     .map((chave) => (JSON.parse(localStorage.getItem(chave) ?? '') as RascunhoLocal).texto);
+
+export const contarCopias = () => textosDasCopias().length;

@@ -109,3 +109,28 @@ describe('exercícios', () => {
     });
   });
 });
+
+describe('resultado não guardado', () => {
+  it('permite tentar registrar de novo', async () => {
+    const materia = await repositorioMaterias.criar({ nome: 'Retentativa', cor: '#3F51B5' });
+    await repositorioQuestoes.criar({
+      materiaId: materia.id,
+      enunciado: '2 + 2?',
+      alternativas: ['3', '4'],
+      correta: 1,
+    });
+    const falha = vi.spyOn(banco.tentativas, 'add').mockRejectedValue(new Error('falhou'));
+    abrirAba(materia.id, 'exercicios');
+    await clicar('Praticar');
+    await userEvent.click(screen.getByRole('radio', { name: '4' }));
+    await clicar('Corrigir');
+    expect(await screen.findByText(/O resultado não foi guardado/)).toBeInTheDocument();
+    falha.mockRestore();
+
+    await clicar('Tentar registrar de novo');
+    await vi.waitFor(async () => {
+      expect(await banco.tentativas.where('materiaId').equals(materia.id).count()).toBe(1);
+    });
+    expect(screen.queryByText(/O resultado não foi guardado/)).not.toBeInTheDocument();
+  });
+});

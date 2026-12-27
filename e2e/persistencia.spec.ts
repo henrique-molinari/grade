@@ -63,7 +63,10 @@ test('grava, relê depois de recarregar e exclui em cascata', async ({ page }) =
     await r.repositorioAudios.criar({
       materiaId: materia.id,
       nome: 'Aula',
-      blob: new Blob(['som'], { type: 'audio/webm' }),
+      // Começo de um arquivo WebM, para passar pela conferência de assinatura.
+      blob: new Blob([new Uint8Array([0x1a, 0x45, 0xdf, 0xa3]), 'webm som'], {
+        type: 'audio/webm',
+      }),
       duracao: 1,
     });
     return materia.id;
@@ -77,7 +80,7 @@ test('grava, relê depois de recarregar e exclui em cascata', async ({ page }) =
         return {
           materias: (await r.repositorioMaterias.listar()).itens.map((m) => m.nome),
           tarefas: (await r.repositorioTarefas.listar(id)).itens.map((t) => [t.titulo, t.prazo]),
-          audios: await Promise.all(audios.map((a) => a.blob.text())),
+          audios: await Promise.all(audios.map(async (a) => (await a.blob.text()).slice(-8))),
         };
       },
       { endereco: ENDERECO, id: materiaId },
@@ -87,7 +90,7 @@ test('grava, relê depois de recarregar e exclui em cascata', async ({ page }) =
   expect(await ler()).toEqual({
     materias: ['Cálculo'],
     tarefas: [['Derivadas', '2027-03-01']],
-    audios: ['som'],
+    audios: ['webm som'],
   });
 
   await page.evaluate(

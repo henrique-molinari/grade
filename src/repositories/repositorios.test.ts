@@ -1,6 +1,7 @@
 // @vitest-environment node
 import Dexie from 'dexie';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { somWebm } from './apoioTestesAudio';
 import { repositorioAudios } from './audios';
 import { banco } from './banco';
 import { repositorioBlocos } from './blocos';
@@ -24,7 +25,7 @@ const criarMateria = (nome = 'Cálculo') => repositorioMaterias.criar({ nome, co
 async function materiaCompleta(nome: string) {
   const materia = await criarMateria(nome);
   const materiaId = materia.id;
-  const blob = new Blob(['som'], { type: 'audio/webm' });
+  const blob = somWebm();
   await repositorioTarefas.criar({ materiaId, titulo: 'Lista 1', prazo: '2027-03-01' });
   await repositorioResumos.criar({ materiaId, titulo: 'Limites', texto: 'texto' });
   await repositorioBlocos.criar({ materiaId, diaSemana: 1, inicio: '08:00', fim: '09:00' });
@@ -170,13 +171,13 @@ describe('itens da matéria', () => {
 
   it('guarda o conteúdo do áudio, com formato e tamanho do arquivo, e renomeia', async () => {
     const { id: materiaId } = await criarMateria();
-    const blob = new Blob(['conteúdo'], { type: 'audio/webm;codecs=opus' });
+    const blob = somWebm('conteúdo', 'audio/webm;codecs=opus');
     const { id } = await repositorioAudios.criar({ materiaId, nome: 'Aula', blob, duracao: 2 });
     await repositorioAudios.renomear(id, 'Aula 1');
 
     const [audio] = (await repositorioAudios.listar(materiaId)).itens;
     expect(audio).toMatchObject({ nome: 'Aula 1', mime: blob.type, tamanho: blob.size });
-    expect(await audio?.blob.text()).toBe('conteúdo');
+    expect(await audio?.blob.text()).toBe(await blob.text());
   });
 });
 

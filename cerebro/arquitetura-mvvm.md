@@ -1,0 +1,31 @@
+---
+tipo: arquitetura
+status: ativo
+resumo: "Camadas MVVM em pastas, com as fronteiras conferidas pelo lint."
+tags: [arquitetura, mvvm]
+criado: 2026-12-27
+atualizado: 2026-12-27
+---
+
+# Arquitetura MVVM
+
+O código do [[grade]] é separado em pastas por camada, e o lint (`eslint.config.js`) barra os atalhos entre elas. Os casos estão em `testes/arquitetura.test.ts`.
+
+| Pasta em `src/` | Papel | Não pode |
+|---|---|---|
+| `models` | tipos, constantes e regras puras | importar outra camada, React ou Dexie |
+| `repositories` | persistência | importar React, viewmodels ou views |
+| `viewmodels` | estado e ações das telas | importar views, acessar o banco direto ou ter JSX |
+| `views` | telas e componentes | importar repositórios, Dexie ou Zustand |
+| `app` | entrada e rotas | acessar armazenamento direto |
+
+Fluxo: view, viewmodel, repositório, models. A view pode importar models (tipos e constantes). `indexedDB`, `localStorage` e `sessionStorage` diretos são barrados em models, viewmodels, views e app. `import()` só com texto literal.
+
+Em 2026-12-27, `repositories` está vazia e há dois viewmodels (ver [[contratos]]).
+
+## Outros pontos
+- Política de conteúdo só no build (`vite.config.ts`), com `default-src 'none'` e apenas origem própria.
+- Service worker guarda só os arquivos do build; versão nova espera o aviso.
+- Temas claro e escuro seguem o sistema (`src/styles/temas.css`).
+
+Motivos em [[decisoes]]; bibliotecas em [[dependencias]].

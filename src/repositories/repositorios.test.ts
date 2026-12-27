@@ -263,6 +263,15 @@ describe('ordem das tarefas', () => {
     expect(await coluna('aFazer')).toBe('bcd');
   });
 
+  it('recusa coluna inválida sem gravar nada', async () => {
+    const { ids, materiaId } = await tresTarefas();
+    const antes = await repositorioTarefas.listar(materiaId);
+    await expect(repositorioTarefas.mover(ids[0], 'outra' as 'feito', 0)).rejects.toMatchObject(
+      codigo('dadoInvalido'),
+    );
+    expect(await repositorioTarefas.listar(materiaId)).toEqual(antes);
+  });
+
   it('avisa quando a tarefa não existe mais', async () => {
     await expect(repositorioTarefas.mover(ID_INEXISTENTE, 'feito', 0)).rejects.toMatchObject(
       codigo('naoEncontrado'),

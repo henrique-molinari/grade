@@ -1,0 +1,14 @@
+# Regras de negócio
+
+Cada regra tem um só lugar no código, marcado com o identificador.
+
+| ID | Regra | Onde |
+| --- | --- | --- |
+| RN-001 | Excluir uma matéria exclui tudo que é dela, numa única transação: ou sai tudo, ou nada. | `src/repositories/materias.ts` |
+| RN-002 | Tarefa nova entra no fim da coluna "a fazer". | `src/models/tarefa.ts` |
+| RN-003 | Tarefa movida ocupa a posição escolhida (além do fim, vai para o fim) e a coluna de destino é renumerada. | `src/models/tarefa.ts` |
+| RN-004 | Só se cria item para uma matéria que existe. | `src/repositories/itensDaMateria.ts` |
+| RN-005 | Toda questão tem exatamente uma alternativa correta. | `src/models/questao.ts` |
+| RN-006 | As alternativas de uma questão são diferentes entre si, sem contar espaços nas pontas. | `src/models/questao.ts` |
+| RN-007 | O bloco do planner termina depois de começar, no mesmo dia. | `src/models/bloco.ts` |
+| RN-008 | Os acertos de uma tentativa não passam do total de questões. | `src/models/tentativa.ts` |

@@ -1,0 +1,51 @@
+import { esquemaMateria, type Materia } from '@/models/materia';
+import { banco } from './banco';
+import { ErroPersistencia, executar } from './erros';
+import { compararTexto, type Lista, validarLista } from './leitura';
+
+export const repositorioMaterias = {
+  listar: (): Promise<Lista<Materia>> =>
+    executar(async () =>
+      validarLista(await banco.materias.toArray(), esquemaMateria, (a, b) =>
+        compararTexto(a.nome, b.nome),
+      ),
+    ),
+
+  /** undefined quando não existe; erro "dadoInvalido" quando o registro está corrompido. */
+  obter: (id: string): Promise<Materia | undefined> =>
+    executar(async () => {
+      const registro = await banco.materias.get(id);
+      return registro && esquemaMateria.parse(registro);
+    }),
+
+  criar: (dados: Omit<Materia, 'id'>): Promise<Materia> =>
+    executar(async () => {
+      const materia = esquemaMateria.parse({ ...dados, id: crypto.randomUUID() });
+      await banco.materias.add(materia);
+      return materia;
+    }),
+
+  atualizar: (id: string, mudancas: Partial<Omit<Materia, 'id'>>): Promise<Materia> =>
+    executar(() =>
+      banco.transaction('rw', banco.materias, async () => {
+        const atual = await banco.materias.get(id);
+        if (!atual) throw new ErroPersistencia('naoEncontrado');
+        const materia = esquemaMateria.parse({ ...atual, ...mudancas, id });
+        await banco.materias.put(materia);
+        return materia;
+      }),
+    ),
+
+  /** RN-001: exclui a matéria e tudo que é dela; ou sai tudo, ou nada. */
+  excluir: (id: string): Promise<void> =>
+    executar(() =>
+      banco.transaction('rw', banco.tables, async () => {
+        for (const tabela of banco.tables) {
+          if (tabela.name !== banco.materias.name) {
+            await tabela.where('materiaId').equals(id).delete();
+          }
+        }
+        await banco.materias.delete(id);
+      }),
+    ),
+};

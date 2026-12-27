@@ -16,6 +16,33 @@ const camadas = (...nomes) => `^(@|\\.{1,2}|/src)(/.*)?/(${nomes.join('|')})(/|$
  */
 const pacotes = (...nomes) => `^(${nomes.join('|')})(/|$)`;
 
+const zodDireto = {
+  regex: pacotes('zod'),
+  message: 'Importe z de @/models/validacao, que configura o Zod para a política de conteúdo.',
+};
+
+/**
+ * Proíbe os módulos em import, export from e import() dinâmico, que no-restricted-imports não vê.
+ * @param {{ regex: string, message: string }[]} modulos
+ * @param {{ selector: string, message: string }[]} [sintaxe]
+ * @returns {import('eslint').Linter.RulesRecord}
+ */
+const semImportar = (modulos, sintaxe = []) => ({
+  'no-restricted-imports': ['error', { patterns: modulos }],
+  'no-restricted-syntax': [
+    'error',
+    ...modulos.map(({ regex, message }) => ({
+      selector: `ImportExpression[source.value=/${regex.replaceAll('/', '\\/')}/]`,
+      message,
+    })),
+    {
+      selector: "ImportExpression[source.type!='Literal']",
+      message: 'import() só com texto literal, para o lint conferir a camada.',
+    },
+    ...sintaxe,
+  ],
+});
+
 /**
  * Uma camada do MVVM: o que ela não pode importar nem acessar.
  * @param {string} pasta
@@ -23,26 +50,10 @@ const pacotes = (...nomes) => `^(${nomes.join('|')})(/|$)`;
  * @returns {import('eslint').Linter.Config}
  */
 function camada(pasta, { proibidos, mensagem, sintaxe = [] }) {
-  const regex = proibidos.join('|');
   return {
     files: [`src/${pasta}/**/*.{ts,tsx}`],
     ignores: ['**/*.test.{ts,tsx}'],
-    rules: {
-      'no-restricted-imports': ['error', { patterns: [{ regex, message: mensagem }] }],
-      'no-restricted-syntax': [
-        'error',
-        {
-          // no-restricted-imports não enxerga import() dinâmico.
-          selector: `ImportExpression[source.value=/${regex.replaceAll('/', '\\/')}/]`,
-          message: mensagem,
-        },
-        {
-          selector: "ImportExpression[source.type!='Literal']",
-          message: 'import() só com texto literal, para o lint conferir a camada.',
-        },
-        ...sintaxe,
-      ],
-    },
+    rules: semImportar([{ regex: proibidos.join('|'), message: mensagem }, zodDireto], sintaxe),
   };
 }
 
@@ -64,6 +75,12 @@ const semArmazenamentoDireto = {
 };
 
 const mvvm = [
+  // Vale para todo o src; as camadas abaixo repetem a trava do Zod porque substituem estas regras.
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}'],
+    rules: semImportar([zodDireto]),
+  },
   camada('models', {
     proibidos: [
       camadas('repositories', 'viewmodels', 'views', 'app', 'styles'),

@@ -47,3 +47,9 @@ TypeScript 6.0.3 em vez de 7.x, porque o typescript-eslint exige versão abaixo 
 
 ## Licença proprietária
 `LICENSE`, `SECURITY.md` e `docs/LICENCAS_TERCEIROS.md` acompanham o repositório. Titular: Henrique Molinari.
+
+## Arraste do kanban com @dnd-kit (M3)
+O arraste usa `@dnd-kit/core`, `sortable` e `utilities`, versões fixas e licença MIT. Ele oferece arraste pelo ponteiro e pelo teclado, com anúncios para leitor de tela. Motivo: o arraste pelo teclado e os anúncios exigiriam código próprio sem essa base. A tela também tem uma alternativa sem arraste (seletor de coluna, subir e descer), então o arraste é um ganho, não a única via. Não há registro de outras bibliotecas avaliadas. Ver [[dependencias]] e [[m3-kanban]].
+
+## Texto do estado vazio (M2)
+Sem matérias, a tela diz "Crie a primeira para começar." e tem o botão "Nova matéria". O protótipo dizia "Toque no + para começar.", mas a barra não tem mais o botão "+", e o botão é o mesmo com toque ou mouse. Ver [[m2-materias]].

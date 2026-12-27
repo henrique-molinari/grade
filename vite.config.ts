@@ -1,0 +1,83 @@
+import { fileURLToPath, URL } from 'node:url';
+import react from '@vitejs/plugin-react';
+import type { Plugin } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+import { defineConfig } from 'vitest/config';
+
+const politicaDeConteudo = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "img-src 'self'",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "manifest-src 'self'",
+  "worker-src 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ');
+
+/** Só no build: o servidor de desenvolvimento injeta scripts e estilos inline. */
+function csp(): Plugin {
+  return {
+    name: 'grade-csp',
+    apply: 'build',
+    transformIndexHtml: () => [
+      {
+        tag: 'meta',
+        attrs: { 'http-equiv': 'Content-Security-Policy', content: politicaDeConteudo },
+        injectTo: 'head-prepend',
+      },
+    ],
+  };
+}
+
+export default defineConfig({
+  plugins: [
+    react(),
+    csp(),
+    VitePWA({
+      // "prompt" evita recarregar a página sozinho enquanto a pessoa escreve.
+      registerType: 'prompt',
+      injectRegister: false,
+      includeManifestIcons: false,
+      manifest: {
+        id: '/',
+        name: 'Grade',
+        short_name: 'Grade',
+        description: 'Planner de estudos que reúne matérias, tarefas e materiais em um só lugar.',
+        lang: 'pt-BR',
+        start_url: '/',
+        scope: '/',
+        display: 'standalone',
+        background_color: '#ffffff',
+        theme_color: '#000000',
+        icons: [
+          { src: '/icones/icone-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/icones/icone-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          {
+            src: '/icones/icone-maskable-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{html,js,css,png}'],
+        navigateFallback: '/index.html',
+        cleanupOutdatedCaches: true,
+      },
+    }),
+  ],
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  // Sem data: URIs, para a política de conteúdo aceitar só 'self'.
+  build: { assetsInlineLimit: 0, sourcemap: false },
+  test: {
+    environment: 'jsdom',
+    include: ['src/**/*.test.{ts,tsx}', 'testes/**/*.test.ts'],
+    setupFiles: ['src/app/preparacaoTestes.ts'],
+    restoreMocks: true,
+    coverage: { include: ['src/**/*.{ts,tsx}'] },
+  },
+});

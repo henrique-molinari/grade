@@ -1,0 +1,11 @@
+# Formata só o código do projeto.
+/*
+!/src
+!/testes
+!/e2e
+!/scripts
+!/index.html
+!/*.js
+!/*.ts
+!/*.json
+/package-lock.json

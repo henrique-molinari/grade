@@ -1,0 +1,23 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log
+
+# Segredos e configuração local
+.env*
+*.pem
+*.key
+*.keystore
+*.jks
+*.p12
+*.pfx
+key.properties
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

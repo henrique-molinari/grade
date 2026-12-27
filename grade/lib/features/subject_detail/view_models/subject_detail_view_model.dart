@@ -46,12 +46,21 @@ class SubjectDetailViewModel extends ChangeNotifier {
     }
   }
 
-  // Lógica para mover tarefas entre colunas (usaremos no futuro)
+  // POO: Remove uma tarefa da lista baseada no seu ID único
+  void excluirTarefa(String id) {
+    _tarefas.removeWhere((t) => t.id == id);
+    notifyListeners(); // Notifica a View para remover o Card da tela
+  }
+
+  // POO: Altera o estado de uma tarefa (ex: mover para Concluído)
   void moverTarefa(Tarefa tarefa, KanbanStatus novoStatus) {
+    // Encontra o índice da tarefa original na lista
     final index = _tarefas.indexWhere((t) => t.id == tarefa.id);
+
     if (index != -1) {
+      // Cria uma nova instância da tarefa com o novo status (Imutabilidade)
       _tarefas[index] = tarefa.copyWith(status: novoStatus);
-      notifyListeners();
+      notifyListeners(); // Faz as colunas do Kanban se reorganizarem
     }
   }
 

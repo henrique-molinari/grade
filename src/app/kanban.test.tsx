@@ -104,12 +104,23 @@ describe('kanban', () => {
     await waitFor(() => {
       expect(screen.getByLabelText('Coluna de Um')).toHaveFocus();
     });
-    expect(screen.getByText('“Um” movida para Feito, posição 1.')).toBeInTheDocument();
+    expect(await screen.findByText('“Um” movida para Feito, posição 1.')).toBeInTheDocument();
     tela.unmount();
     abrir();
     await screen.findByLabelText('Coluna de Um');
     expect(titulos('A fazer')).toEqual(['Dois']);
     expect(titulos('Feito')).toEqual(['Um']);
+  });
+
+  it('devolve o foco ao cartão mesmo com o movimento anterior ainda sendo gravado', async () => {
+    await criar('Um');
+    await criar('Dois');
+    abrir();
+    await screen.findByLabelText('Coluna de Um');
+    vi.spyOn(repositorioTarefas, 'mover').mockReturnValue(new Promise<void>(() => undefined));
+    await clicar('Subir Dois');
+    await userEvent.selectOptions(screen.getByLabelText('Coluna de Um'), 'Feito');
+    expect(screen.getByLabelText('Coluna de Um')).toHaveFocus();
   });
 
   it('exclui só depois de confirmar', async () => {

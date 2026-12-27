@@ -47,6 +47,27 @@ const coluna = (page: Page, nome: string) =>
   page.getByRole('region', { name: new RegExp(`^${nome}`) });
 const titulos = (page: Page, nome: string) => coluna(page, nome).getByRole('heading', { level: 3 });
 
+/** Espera a posição da rolagem ficar igual por 10 quadros seguidos. */
+async function rolagemParada(page: Page) {
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolver) => {
+        let anterior = window.scrollY;
+        let iguais = 0;
+        const conferir = () => {
+          iguais = window.scrollY === anterior ? iguais + 1 : 0;
+          anterior = window.scrollY;
+          if (iguais >= 10) resolver();
+          else requestAnimationFrame(conferir);
+        };
+        requestAnimationFrame(conferir);
+      }),
+  );
+}
+
+/** Confirma que o movimento já foi gravado: o aviso só aparece depois da gravação. */
+const gravado = (page: Page, aviso: string) => expect(page.getByText(aviso)).toBeAttached();
+
 /** Arrasta pela alça com o mouse. */
 async function arrastar(page: Page, titulo: string, destino: Locator) {
   const alca = page.getByRole('button', { name: `Arrastar ${titulo}` });
@@ -62,9 +83,17 @@ async function arrastar(page: Page, titulo: string, destino: Locator) {
     await page.mouse.move(de.x + de.width / 2, altura - 5, { steps: 10 });
     await expect(destino).toBeInViewport({ ratio: 1 });
   }
-  const agora = await destino.boundingBox();
-  if (!agora) throw new Error('Elemento sem posição.');
-  await page.mouse.move(agora.x + agora.width / 2, agora.y + agora.height / 2, { steps: 15 });
+  // A rolagem automática do arraste move o destino sob o ponteiro. Só solta depois de um
+  // movimento durante o qual a página não rolou.
+  await expect(async () => {
+    await rolagemParada(page);
+    const antes = await page.evaluate(() => window.scrollY);
+    const agora = await destino.boundingBox();
+    if (!agora) throw new Error('Elemento sem posição.');
+    await page.mouse.move(agora.x + agora.width / 2, agora.y + agora.height / 2, { steps: 15 });
+    await rolagemParada(page);
+    expect(await page.evaluate(() => window.scrollY)).toBe(antes);
+  }).toPass();
   await page.mouse.up();
 }
 
@@ -136,14 +165,20 @@ test('move tarefas por arraste e por teclado, mantém a ordem e exclui', async (
   await page.getByRole('button', { name: 'Arrastar Um' }).focus();
   await page.keyboard.press('Space');
   await expect(page.getByText('Movendo “Um”.')).toBeAttached();
+  // O sensor de teclado só passa a ouvir as setas num setTimeout e depois de medir as colunas.
+  await page.evaluate(
+    () => new Promise((resolver) => requestAnimationFrame(() => setTimeout(resolver))),
+  );
   await page.keyboard.press('ArrowUp');
   await expect(page.getByText(/“Um” está sobre/)).toBeAttached();
   await page.keyboard.press('Space');
   await expect(titulos(page, 'A fazer')).toHaveText(['Um', 'Dois']);
+  await gravado(page, '“Um” movida para A fazer, posição 1.');
 
   // Muda de coluna arrastando.
   await arrastar(page, 'Um', coluna(page, 'Fazendo').getByRole('list'));
   await expect(titulos(page, 'Fazendo')).toHaveText(['Um']);
+  await gravado(page, '“Um” movida para Fazendo, posição 1.');
   await page.reload();
   await expect(titulos(page, 'A fazer')).toHaveText(['Dois']);
   await expect(titulos(page, 'Fazendo')).toHaveText(['Um']);
@@ -153,6 +188,7 @@ test('move tarefas por arraste e por teclado, mantém a ordem e exclui', async (
   await page.getByLabel('Coluna de Dois').selectOption('feito');
   await expect(titulos(page, 'Feito')).toHaveText(['Dois']);
   await expect(page.getByLabel('Coluna de Dois')).toBeFocused();
+  await gravado(page, '“Dois” movida para Feito, posição 1.');
   await page.reload();
   await expect(titulos(page, 'Feito')).toHaveText(['Dois']);
 

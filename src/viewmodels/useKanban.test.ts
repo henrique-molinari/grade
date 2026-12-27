@@ -32,3 +32,36 @@ it('antes de gravar, mostra as tarefas na ordem do model, inclusive nos empates'
   const esperada = [{ ...b, status: 'feito' as const, ordem: 0 }, a, c].sort(compararTarefas);
   expect(result.current.tarefas).toEqual(esperada);
 });
+
+it('o fim de uma gravação não desfaz o movimento seguinte, ainda pendente', async () => {
+  const { id: materiaId } = await repositorioMaterias.criar({ nome: 'M2', cor: '#F44336' });
+  const um = await repositorioTarefas.criar({ materiaId, titulo: 'Um', prazo: null });
+  const dois = await repositorioTarefas.criar({ materiaId, titulo: 'Dois', prazo: null });
+  const { result } = renderHook(() => useKanban(materiaId));
+  await waitFor(() => {
+    expect(result.current.tarefas).toHaveLength(2);
+  });
+  let concluirPrimeira = (): void => undefined;
+  vi.spyOn(repositorioTarefas, 'mover')
+    .mockReturnValueOnce(new Promise<void>((resolver) => (concluirPrimeira = resolver)))
+    .mockReturnValue(new Promise<void>(() => undefined));
+
+  act(() => {
+    void result.current.mover(um.id, 'fazendo', 0);
+  });
+  act(() => {
+    void result.current.mover(dois.id, 'feito', 0);
+  });
+  await act(async () => {
+    concluirPrimeira();
+    // Tempo para a releitura da primeira terminar.
+    await new Promise((resolver) => setTimeout(resolver, 50));
+  });
+
+  expect(result.current.tarefas?.map((t) => [t.titulo, t.status])).toEqual(
+    expect.arrayContaining([
+      ['Um', 'fazendo'],
+      ['Dois', 'feito'],
+    ]),
+  );
+});

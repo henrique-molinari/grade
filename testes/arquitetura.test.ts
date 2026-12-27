@@ -54,6 +54,15 @@ describe('o lint barra violações do MVVM', () => {
     ['src/models/x.ts', "import { X } from '@/views/X'; X();"],
     ['src/models/x.ts', "import { useState } from 'react'; useState();"],
     ['src/models/x.ts', "import Dexie from 'dexie'; new Dexie('x');"],
+    ['src/models/x.ts', "import { z } from 'zod'; z.string();"],
+    ['src/repositories/x.ts', "import { z } from 'zod'; z.string();"],
+    ['src/viewmodels/useX.ts', "import { z } from 'zod'; z.string();"],
+    ['src/views/X.tsx', "import { z } from 'zod/mini'; z.string();"],
+    ['src/app/x.ts', "import { z } from 'zod'; z.string();"],
+    ['src/app/x.ts', "export { z } from 'zod';"],
+    ['src/app/x.ts', "void import('zod');"],
+    ['src/models/x.ts', "void import('zod');"],
+    ['src/repositories/x.ts', "void import('zod/v4');"],
     ['src/repositories/x.ts', "import { useX } from '@/viewmodels/useX'; useX();"],
     ['src/repositories/x.ts', "import { X } from '../views/X'; X();"],
   ])('%s: %s', async (arquivo, codigo) => {
@@ -72,7 +81,8 @@ describe('o lint aceita as dependências permitidas', () => {
     ['src/viewmodels/useX.ts', "import { create } from 'zustand'; create();"],
     ['src/repositories/x.ts', "import Dexie from 'dexie'; new Dexie('x');"],
     ['src/repositories/x.ts', "import { m } from '@/models/materia'; m();"],
-    ['src/models/x.ts', "import { z } from 'zod'; import { y } from './y'; y(z);"],
+    ['src/app/x.tsx', "import { X } from '@/views/X'; void import('@/views/Y'); X();"],
+    ['src/models/x.ts', "import { z } from './validacao'; import { y } from './y'; y(z);"],
   ])('%s: %s', async (arquivo, codigo) => {
     expect(await violacoes(arquivo, codigo)).toEqual([]);
   });

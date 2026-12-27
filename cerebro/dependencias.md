@@ -1,7 +1,7 @@
 ---
 tipo: referencia
 status: ativo
-resumo: "Bibliotecas do app e de desenvolvimento, com versão fixada."
+resumo: "Bibliotecas do app e de desenvolvimento, com versão fixada e uso atual."
 tags: [dependencias]
 criado: 2026-12-27
 atualizado: 2026-12-27
@@ -13,7 +13,9 @@ Versões fixadas no `package.json`; licenças em `docs/LICENCAS_TERCEIROS.md`. E
 
 ## No aplicativo
 - React e react-dom 19.3.1, react-router 8.5.5.
-- Dexie 4.4.7 (banco local), Zod 4.6.7 (validação) e Zustand 5.1.0 (estado): instaladas, ainda sem uso em 2026-12-27.
+- Dexie 4.4.7: banco local, usado em `src/repositories` desde o [[m1-persistencia]].
+- Zod 4.6.7: validação dos modelos, usada em `src/models` e `src/repositories`. Importada direto só em `src/models/validacao.ts`.
+- Zustand 5.1.0: instalada, ainda sem uso em 2026-12-27.
 - Workbox, via `vite-plugin-pwa`, no service worker.
 
 ## No desenvolvimento

@@ -13,15 +13,15 @@ O código do [[grade]] é separado em pastas por camada, e o lint (`eslint.confi
 
 | Pasta em `src/` | Papel | Não pode |
 |---|---|---|
-| `models` | tipos, constantes e regras puras | importar outra camada, React ou Dexie |
-| `repositories` | persistência | importar React, viewmodels ou views |
+| `models` | tipos, constantes e regras puras | importar outra camada, React ou Dexie; importar `zod` direto |
+| `repositories` | persistência no banco local | importar React, viewmodels ou views |
 | `viewmodels` | estado e ações das telas | importar views, acessar o banco direto ou ter JSX |
 | `views` | telas e componentes | importar repositórios, Dexie ou Zustand |
-| `app` | entrada e rotas | acessar armazenamento direto |
+| `app` | entrada e rotas | acessar armazenamento direto; importar `zod` direto |
 
-Fluxo: view, viewmodel, repositório, models. A view pode importar models (tipos e constantes). `indexedDB`, `localStorage` e `sessionStorage` diretos são barrados em models, viewmodels, views e app. `import()` só com texto literal.
+Fluxo: view, viewmodel, repositório, models. A view pode importar models (tipos e constantes). `indexedDB`, `localStorage` e `sessionStorage` diretos são barrados em models, viewmodels, views e app. `import()` só com texto literal. Fora de testes, `zod` só é importado em `src/models/validacao.ts`.
 
-Em 2026-12-27, `repositories` está vazia e há dois viewmodels (ver [[contratos]]).
+Em 2026-12-27, `repositories` tem o banco local e um repositório por tabela (ver [[m1-persistencia]] e [[contratos]]). Há dois viewmodels. As telas ainda não usam os repositórios.
 
 ## Outros pontos
 - Política de conteúdo só no build (`vite.config.ts`), com `default-src 'none'` e apenas origem própria.

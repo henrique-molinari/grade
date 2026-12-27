@@ -1,0 +1,64 @@
+.grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espaco-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-superficie);
+}
+
+.abrir {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  min-height: 7rem;
+  padding: var(--espaco-3);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+/* Por dentro: o cartão recorta o contorno de fora. */
+.abrir:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: -6px;
+  border-radius: var(--raio-cartao) var(--raio-cartao) 0 0;
+}
+
+.abrir h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+  padding: var(--espaco-2);
+}
+
+.acoes button {
+  flex: 1;
+  padding-inline: var(--espaco-2);
+}
+
+@media (min-width: 40rem) {
+  .grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--espaco-4);
+  }
+}
+
+@media (min-width: 64rem) {
+  .grade {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

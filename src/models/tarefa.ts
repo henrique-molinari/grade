@@ -3,6 +3,13 @@ import { esquemaId, LIMITES, textoObrigatorio, z } from './validacao';
 /** Colunas do kanban, na ordem de exibição. */
 export const STATUS_TAREFA = ['aFazer', 'fazendo', 'revisar', 'feito'] as const;
 
+export const ROTULO_STATUS: Record<(typeof STATUS_TAREFA)[number], string> = {
+  aFazer: 'A fazer',
+  fazendo: 'Fazendo',
+  revisar: 'Revisar',
+  feito: 'Feito',
+};
+
 export const esquemaTarefa = z.strictObject({
   id: esquemaId,
   materiaId: esquemaId,

@@ -6,6 +6,9 @@ Dependências diretas, com versão fixada. Fonte: `package-lock.json` (2026-12-2
 
 | Pacote | Versão | Licença |
 |---|---|---|
+| @dnd-kit/core | 6.3.1 | MIT |
+| @dnd-kit/sortable | 10.0.0 | MIT |
+| @dnd-kit/utilities | 3.2.2 | MIT |
 | dexie | 4.4.7 | Apache-2.0 |
 | react | 19.3.1 | MIT |
 | react-dom | 19.3.1 | MIT |

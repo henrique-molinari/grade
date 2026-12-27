@@ -1,0 +1,50 @@
+.grupo {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(5, var(--alvo-toque));
+  gap: var(--espaco-2);
+  justify-content: space-between;
+}
+
+.opcao {
+  position: relative;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+}
+
+.opcao input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.opcao span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--cor-borda);
+  border-radius: 50%;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.opcao input:checked + span {
+  border: 3px solid var(--cor-primaria);
+}
+
+.opcao input:focus-visible + span {
+  outline: 3px solid var(--cor-primaria);
+  outline-offset: 2px;
+}

@@ -20,22 +20,3 @@
   display: flex;
   gap: var(--espaco-2);
 }
-
-.principal,
-.secundario {
-  min-height: var(--alvo-toque);
-  padding-inline: var(--espaco-4);
-  border: 1px solid var(--cor-primaria);
-  border-radius: var(--raio-controle);
-  cursor: pointer;
-}
-
-.principal {
-  background: var(--cor-primaria);
-  color: var(--cor-sobre-primaria);
-}
-
-.secundario {
-  background: transparent;
-  color: var(--cor-texto);
-}

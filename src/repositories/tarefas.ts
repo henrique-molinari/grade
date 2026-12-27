@@ -16,6 +16,7 @@ export const repositorioTarefas = {
   /** Todas as colunas juntas, por ordem crescente. */
   listar: base.listar,
   excluir: base.excluir,
+  excluirInvalidas: base.excluirInvalidos,
 
   /** Cria na coluna "a fazer". */
   criar: (dados: Pick<Tarefa, 'materiaId' | 'titulo' | 'prazo'>): Promise<Tarefa> =>
@@ -36,7 +37,8 @@ export const repositorioTarefas = {
         if (!registro) throw new ErroPersistencia('naoEncontrado');
         const tarefa = esquemaTarefa.parse(registro);
         const { itens } = await base.listar(tarefa.materiaId);
-        await banco.tarefas.bulkPut(moverTarefa(itens, tarefa, status, posicao));
+        const coluna = moverTarefa(itens, tarefa, status, posicao);
+        await banco.tarefas.bulkPut(coluna.map((item) => esquemaTarefa.parse(item)));
       }),
     ),
 };

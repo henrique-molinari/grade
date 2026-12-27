@@ -3,9 +3,8 @@ import { Estrutura } from '@/views/comum/Estrutura';
 import { ErroInesperadoView } from '@/views/erro/ErroInesperadoView';
 import { PaginaNaoEncontradaView } from '@/views/erro/PaginaNaoEncontradaView';
 import { InicioView } from '@/views/inicio/InicioView';
-import { MateriaNaoEncontradaView } from '@/views/materia/MateriaNaoEncontradaView';
-
-export const ABAS_MATERIA = ['planner', 'kanban', 'resumos', 'exercicios'] as const;
+import { KanbanView } from '@/views/kanban/KanbanView';
+import { MateriaView } from '@/views/materia/MateriaView';
 
 export const rotas: RouteObject[] = [
   {
@@ -16,10 +15,10 @@ export const rotas: RouteObject[] = [
       { index: true, element: <InicioView /> },
       {
         path: 'materias/:materiaId',
+        element: <MateriaView />,
         children: [
           { index: true, element: <Navigate to="kanban" replace /> },
-          // Ainda não há cadastro, então nenhum id existe. Cada módulo troca o elemento da sua aba.
-          ...ABAS_MATERIA.map((path) => ({ path, element: <MateriaNaoEncontradaView /> })),
+          { path: 'kanban', element: <KanbanView /> },
         ],
       },
       { path: '*', element: <PaginaNaoEncontradaView /> },

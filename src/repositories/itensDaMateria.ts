@@ -50,5 +50,15 @@ export function itensDaMateria<T extends ItemDaMateria>(
       ),
 
     excluir: (id: string): Promise<void> => executar(() => tabela.delete(id)),
+
+    /** Apaga os registros corrompidos da matéria, que não aparecem na lista. */
+    excluirInvalidos: (materiaId: string): Promise<void> =>
+      executar(async () => {
+        await tabela
+          .where('materiaId')
+          .equals(materiaId)
+          .filter((registro) => !esquema.safeParse(registro).success)
+          .delete();
+      }),
   };
 }

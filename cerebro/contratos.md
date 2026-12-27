@@ -12,7 +12,8 @@ atualizado: 2026-12-27
 ## Rotas (`src/app/rotas.tsx`)
 - `/`: `InicioView`, lista e cadastro de matérias.
 - `/materias/:materiaId`: `MateriaView`. Sem aba, redireciona para `kanban`.
-- `/materias/:materiaId/{planner,kanban,resumos,exercicios}`: abas. Cada uma é carregada sob demanda (`lazy`), com "Carregando…" enquanto o pacote chega. Ver [[arquitetura-mvvm]].
+- `/materias/:materiaId/{planner,kanban,resumos,audios,exercicios}`: abas. Cada uma é carregada sob demanda (`lazy`), com "Carregando…" enquanto o pacote chega. Ver [[arquitetura-mvvm]].
+- `/dados`: `DadosView`, exportar e importar tudo em JSON ([[m8-entrega]]).
 - Qualquer outra: `PaginaNaoEncontradaView`. Erros de tela caem em `ErroInesperadoView`.
 
 ## ViewModels (`src/viewmodels`)
@@ -25,6 +26,9 @@ atualizado: 2026-12-27
 - `rascunhos.ts` (fora da árvore de componentes): `Rascunho { texto, estado: 'salvo' | 'pendente' | 'salvando' | 'erro' | 'conflito', erro }`; `assinar`, `lerRascunho`, `iniciar`, `escrever`, `descartar`, `salvar`, `separarCopia`, `abrirTela`, `fecharTela`.
 - `usePlanner(materiaId)`: `blocos`, `tarefas`, `invalidos`, `dias` (domingo a sábado), `hoje`, `semanaAtual`, navegação entre semanas, `sobrepoe(horario, id?)`, `criar`, `editar`, `excluir`, `apagarInvalidos` ([[m5-planner]]).
 - `useExercicios(materiaId)`: `questoes`, `tentativas`, `questoesInvalidas`, `tentativasInvalidas`, `pratica`, `incompleta`, `praticar`, `responder`, `corrigir`, `encerrar`, `criar`, `editar`, `excluir`, `apagarQuestoesInvalidas`, `apagarTentativasInvalidas` ([[m6-exercicios]]).
+- `iniciarGravacao(materiaId)`, `pararGravacao()`, `sairDaGravacao()`, `salvarDeNovo()`, `descartarGravacao()`; estado com `lerGravador()`, `assinarGravador` e `assinarSalvos` (`gravador.ts`, [[m7-audio]]).
+- `useAudios(materiaId)`: lista, renomear e excluir áudios ([[m7-audio]]).
+- `useCopia()`: análise e importação da cópia de dados ([[m8-entrega]]).
 - `useTituloPagina(titulo?)`: título `<titulo> | Grade`, ou `Grade`.
 - `useAtualizacaoApp()`: devolve `haVersaoNova`, `atualizar()` e `adiar()`.
 
@@ -46,7 +50,7 @@ atualizado: 2026-12-27
 - `Questao { id, materiaId, enunciado (até 2.000), alternativas (2 a 5, sem repetição), correta }`: `correta` é a posição da alternativa certa (RN-005, RN-006).
 - `acertou(questao, respostas)` e `contarAcertos(questoes, respostas)` em `questao.ts` (RN-011); tipos `Respostas`.
 - `Tentativa { id, materiaId, realizadaEm, total (até 1.000), acertos }`: `acertos` não passa de `total` (RN-008).
-- `Audio { id, materiaId, nome, blob, mime, duracao, tamanho }`: formatos fechados (webm, ogg, mp4, mpeg, aac, wav, m4a); até 50 MB e 4 h. Ainda sem uso (M7).
+- `Audio { id, materiaId, nome, blob, mime, duracao, tamanho }`: formatos fechados (webm, ogg, mp4, mpeg, aac, wav, m4a); até 50 MB e 4 h. `conteudoConfere` exige o formato pelos primeiros bytes (RN-013); `passaDoTeto` e `espacoParaGravar` aplicam o teto somado de 200 MB (RN-014).
 - Limites em `LIMITES` (`src/models/validacao.ts`). `z` é importado só dali.
 
 ## Repositórios (`src/repositories`)
@@ -56,7 +60,9 @@ atualizado: 2026-12-27
 - `repositorioRascunhos` (`rascunhosLocais.ts`): cópia síncrona em `localStorage`; `guardar`, `retirar`, `remover`, `removerDoResumo`. Chave `grade:rascunho:<resumoId>:<copia>`.
 - `repositorioBlocos`, `repositorioQuestoes`: pela base comum `itensDaMateria` (`listar`, `obter`, `criar`, `atualizar`, `excluir`, `excluirInvalidos`). `criar` confere a matéria na mesma transação (RN-004).
 - `repositorioTentativas`: `listar(materiaId)` (da mais recente para a mais antiga), `registrar(dados, agora?)`, `excluirInvalidas`.
-- `repositorioAudios`: `listar`, `criar`, `renomear`, `excluir` (M7, ainda não usado).
+- `repositorioAudios`: `listar`, `criar` (confere o conteúdo antes da transação; teto dentro dela), `renomear`, `excluir`, `excluirInvalidos`, `usoTotal`.
+- `repositorioCopia` (`copia.ts`): `exportar(agora?)` devolve `{ arquivo, naoReconhecidos }`; `ler(arquivo)` devolve `CopiaLida`; `contarExistentes`; `importar(copia, { substituir })` numa transação (RN-015). Exportar e ler recusam cópia acima de `LIMITES.bytesCopia` ou de 100.000 registros por tipo.
+- `pedirPersistencia()` (`armazenamento.ts`): pede armazenamento persistente; chamada ao cadastrar matéria.
 - Erros: `ErroPersistencia` com código (`cota`, `indisponivel`, `dadoInvalido`, `naoEncontrado`, `materiaInexistente`, `desconhecido`).
 
-Termos em [[glossario]]; camadas em [[arquitetura-mvvm]]; persistência em [[m1-persistencia]]; decisões de M4 a M6 em [[decisoes]].
+Termos em [[glossario]]; camadas em [[arquitetura-mvvm]]; persistência em [[m1-persistencia]]; decisões de M4 a M8 em [[decisoes]]; áudio em [[m7-audio]]; cópia em [[m8-entrega]].

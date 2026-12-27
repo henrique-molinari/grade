@@ -26,7 +26,7 @@ Caminho: raiz do repositório. Verificado em 2026-12-27.
 
 ## Revisões
 - Conformidade: sem bloqueantes; os furos do lint e o teste da tela de erro foram corrigidos, e a regra da view foi registrada em [[decisoes]].
-- Segurança: nenhuma crítica, alta ou média; 4 baixas. Corrigidas: `.gitignore` para arquivos de chave e nome do CSS de temas. Abertas: recarga das outras abas (M2 e M4) e proteção contra moldura, que depende de cabeçalho (M8). Ver [[estado]].
+- Segurança: nenhuma crítica, alta ou média; 4 baixas. Corrigidas: `.gitignore` para arquivos de chave e nome do CSS de temas. Recarga das outras abas fechada no M8 (formulário alterado segura a recarga). Aberta: proteção contra moldura, que depende do cabeçalho da hospedagem ([[m8-entrega]]). Ver [[estado]].
 
 ## Não verificado
 - Instalar o app de fato e conferir o ícone no iOS e no Android.

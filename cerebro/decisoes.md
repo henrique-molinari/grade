@@ -68,3 +68,21 @@ A semana começa no domingo, no calendário local, e a conta de datas usa texto 
 
 ## Acertos de exercícios sem campo gravado (M6, RN-011)
 O total de acertos é calculado pelas respostas e pelas questões, com a mesma função (`acertou`) nas duas telas. Não há registro de outra opção avaliada. Ver [[m6-exercicios]].
+
+## Áudios no banco local, como Blob (M7)
+Os áudios ficam numa tabela do IndexedDB, como Blob, no mesmo banco dos demais dados. Assim a exclusão em cascata da matéria e a cópia os tratam junto. Não há registro de outra opção avaliada. Ver [[m7-audio]].
+
+## Microfone só depois de um clique (M7)
+A página só pede o microfone quando a pessoa aciona gravar. Ao sair da aba, a gravação para e o que foi gravado é salvo; se a permissão chega depois da saída, o fluxo é solto sem gravar. Motivo: não pedir a permissão sem intenção e não deixar trilha aberta fora da aba. Não há registro de outra opção avaliada. Ver [[m7-audio]].
+
+## Limites de áudio em um só lugar (M7 e M8, RN-014)
+Tamanho por áudio (50 MB), duração (4 h) e total (200 MB) ficam em `LIMITES`. A regra do total fica em `src/models/audio.ts`, não no repositório: estava em dois lugares e foi unificada na revisão de conformidade. O total é conferido dentro da transação de gravação e de importação. Motivo: proteger o armazenamento do navegador, e garantir que a cópia exportada caiba no limite de importação (320 MB). Ver [[m7-audio]].
+
+## Formato do áudio pelo conteúdo (M7, RN-013)
+O tipo declarado não basta: o começo do arquivo precisa ser do formato declarado (`conteudoConfere`). Vale ao gravar e ao importar. Motivo: a cópia importada vem de fora, e o tipo é só um texto. Achado de [[m1-persistencia]], fechado no M7.
+
+## Cópia em um arquivo JSON, com áudio em base64 (M8, RN-015)
+A exportação gera um único arquivo JSON com todos os dados; o áudio vai em base64. A importação usa os mesmos esquemas Zod estritos, confere tamanho e quantidade de registros antes do `JSON.parse` e grava tudo numa transação. Nada é apagado: o que já existe só é substituído quando a pessoa marca. Motivo: um arquivo só, que a pessoa guarda e lê. Não há registro de outra opção avaliada. Ver [[m8-entrega]].
+
+## Zustand removido (M8)
+Instalado no M0 e sem uso até o M8, foi removido: pacote, lockfile, regra do lint e licença. O estado das telas fica nos viewmodels e no banco local; não há estado global. Motivo: dependência sem uso. Não há registro de outra opção avaliada. Ver [[dependencias]] e [[arquitetura-mvvm]].

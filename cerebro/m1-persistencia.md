@@ -37,19 +37,19 @@ Status do kanban: `aFazer`, `fazendo`, `revisar`, `feito`. Ver [[decisoes]].
 - Segurança: nenhuma crítica, alta ou média. Três baixas, listadas abaixo.
 
 ## Achados abertos (baixa)
-- Registro corrompido não tem caminho de exclusão pela pessoa: `listar()` só informa a quantidade de inválidos, sem id. Alvo: M2 ou M8.
-- O formato do áudio confere o tipo declarado, não os primeiros bytes. Alvo: M7 e M8.
-- Não há `navigator.storage.persist()` nem teto somado para os áudios. Alvo: M2 e M7.
+- Fechado: a exclusão de registro corrompido existe nas telas de cada módulo (M2 a M6), e "Apagar corrompidos" informa a quantidade e oferece exportação antes (M8, [[m8-entrega]]).
+- Fechado em M7: o formato do áudio é conferido pelos primeiros bytes (RN-013, [[m7-audio]]).
+- Fechado em M7: teto somado dos áudios (RN-014) e pedido de persistência em `armazenamento.ts`, chamado ao cadastrar matéria. O efeito no navegador real não foi verificado.
 
 ## Não verificado
 - Cota cheia e IndexedDB indisponível: simulados em teste, não em navegador real.
 - Firefox e Safari: o ponta a ponta roda só no Chromium.
-- A interface ainda não usa os repositórios; a prova pela tela fica no M2.
+- Desde o M2 a interface usa os repositórios; a prova pela tela está em [[m2-materias]].
 
 ## Para os próximos módulos
 - M2: exibir `invalidos` e a mensagem de `ErroPersistencia`; nunca exibir a causa original.
 - Não há atualização entre abas: nenhum repositório expõe leitura reativa.
 - M5: a sobreposição de blocos no planner não é verificada.
-- M8: a importação passa pelos mesmos esquemas, com limite de tamanho do arquivo e da quantidade de registros antes do `JSON.parse`, numa só transação.
+- M8 (feito): a importação passa pelos mesmos esquemas, com limite de tamanho do arquivo e da quantidade de registros antes do `JSON.parse`, numa só transação ([[m8-entrega]]).
 
 Relacionadas: [[grade]], [[arquitetura-mvvm]], [[contratos]], [[decisoes]], [[dependencias]], [[estado]].

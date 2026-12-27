@@ -38,7 +38,7 @@ Commits na branch `development`: `1ef983e` (funcionalidade, dividida com [[m4-re
 
 ## Achados abertos
 - Baixa: se gravar o resultado falha, a correção aparece com o erro, mas a rodada não pode ser gravada de novo.
-- Baixa: "Apagar corrompidos" sem exportação prévia. Alvo: M8 (ver [[estado]]).
+- Baixa: "Apagar corrompidos" sem exportação prévia. Fechado em M8 ([[m8-entrega]]).
 - Sugestão: dar identificador de regra a "todas respondidas" e levar a condição para o model.
 
 ## Não verificado

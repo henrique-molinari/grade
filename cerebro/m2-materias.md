@@ -33,7 +33,7 @@ Commits na branch `development`: `d02f8f0` (cadastro de matérias, dividido com 
 ## Revisões
 - Conformidade: aprovada com ajustes. O texto do estado vazio foi registrado como decisão; a ordenação do kanban foi corrigida no [[m3-kanban]].
 - Segurança: nenhuma crítica, alta ou média. Duas baixas:
-  1. "Apagar corrompidos" pode remover dado bom: uma matéria gravada por versão mais nova, com campo a mais, falha no esquema estrito e sai com as tarefas. O diálogo não diz quantos itens vão junto. Alvo: M8, informando a quantidade e permitindo exportar antes (ver [[estado]]).
+  1. "Apagar corrompidos" pode remover dado bom: uma matéria gravada por versão mais nova, com campo a mais, falha no esquema estrito e sai com as tarefas. O diálogo não diz quantos itens vão junto. Fechado em M8: o diálogo informa a quantidade e oferece exportar antes ([[m8-entrega]]).
   2. Movimento do kanban gravava sem passar pelo esquema. Corrigido no [[m3-kanban]].
 
 ## Achados abertos

@@ -37,9 +37,9 @@ Commits na branch `development`: `1ef983e` (funcionalidade, dividida com [[m5-pl
 - Segurança: crítica e alta zeradas. Achado de média (duas abas sobrescreverem o texto) resolvido por RN-012. Baixas: rascunho em memória depois de fechar a tela e erro antigo que não é limpo após gravação nova. As duas foram tratadas com o fim da entrada ao fechar a tela e o `erro` zerado no sucesso.
 
 ## Achados abertos
-- Baixa: cópias órfãs em `localStorage` quando o registro sai por "Apagar corrompidos" de resumos ou matérias, ou quando o resumo corrompido sai junto com a matéria. Alvo: M8 (ver [[estado]]).
+- Baixa: cópias órfãs em `localStorage` quando o registro sai por "Apagar corrompidos" de resumos ou matérias, ou quando o resumo corrompido sai junto com a matéria. Fechado em M8 ([[m8-entrega]]).
 - Baixa: `enviado` e `base` do modelo de rascunho não têm tamanho máximo próprio.
-- Baixa: "Apagar corrompidos" sem exportação prévia. Alvo: M8 (ver [[estado]]).
+- Baixa: "Apagar corrompidos" sem exportação prévia. Fechado em M8 ([[m8-entrega]]).
 
 ## Não verificado
 - Safari e iOS, e celular real: a garantia de salvar ao sair depende de `pagehide` e de ocultar a página, porque `beforeunload` não é confiável nesses aparelhos.

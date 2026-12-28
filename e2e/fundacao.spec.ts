@@ -16,15 +16,11 @@ test('abre com logo e estado vazio, sem erro nem recurso externo', async ({ page
   const logo = page.getByTestId('logo');
   await expect(logo).toBeVisible();
   const escuro = await page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches);
-  const imagem = await logo.evaluate((img: HTMLImageElement) => ({
-    origem: img.currentSrc,
-    largura: img.naturalWidth,
-  }));
-  expect(imagem.origem).toContain(escuro ? 'logo-branco.png' : 'logo-preto.png');
-  expect(imagem.largura).toBeGreaterThan(0);
+  expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator('html')).toHaveAttribute('data-tema', escuro ? 'escuro' : 'claro');
   await expect(page.locator('body')).toHaveCSS(
     'background-color',
-    escuro ? 'rgb(0, 0, 0)' : 'rgb(255, 255, 255)',
+    escuro ? 'rgb(16, 16, 23)' : 'rgb(246, 246, 251)',
   );
   const sobra = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

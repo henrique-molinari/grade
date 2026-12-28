@@ -13,7 +13,7 @@ function coresDe(bloco: string): Record<string, string> {
   );
 }
 
-const [claro = '', escuro = ''] = css.split('@media (prefers-color-scheme: dark)');
+const [claro = '', escuro = ''] = css.split(":root[data-tema='escuro']");
 const temas = [
   { tema: 'claro', cores: coresDe(claro) },
   { tema: 'escuro', cores: coresDe(escuro) },

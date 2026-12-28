@@ -1,8 +1,10 @@
 // Só para testes: acesso direto às cópias locais, que fora dos repositórios o lint proíbe.
 import type { RascunhoLocal } from '@/models/rascunho';
+import { entrarNosTestes } from './apoioTestesContas';
 
 export const limparArmazenamento = () => {
   localStorage.clear();
+  entrarNosTestes();
 };
 
 export const gravarCopiaCrua = (chave: string, valor: string) => {

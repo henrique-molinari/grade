@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import type { Materia } from '@/models/materia';
+import { concluida, quadroDe } from '@/models/quadro';
 import { diaLocal, somarDias } from '@/models/semana';
 import { repositorioPainel } from '@/repositories/painel';
 import { useConsulta } from './useConsulta';
@@ -18,7 +19,9 @@ export function usePainel(materias: Materia[]) {
     const materia = porId.get(item.materiaId);
     return materia ? [{ ...item, materia }] : [];
   };
-  const pendentes = dados.tarefas.filter((t) => t.status !== 'feito').flatMap(comMateria);
+  const pendentes = dados.tarefas
+    .flatMap(comMateria)
+    .filter((t) => !concluida(quadroDe(t.materia), t.status));
   const pendentesPorMateria = new Map<string, number>();
   for (const { materiaId } of pendentes) {
     pendentesPorMateria.set(materiaId, (pendentesPorMateria.get(materiaId) ?? 0) + 1);

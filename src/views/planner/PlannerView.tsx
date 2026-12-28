@@ -3,7 +3,7 @@ import { useOutletContext } from 'react-router';
 import type { Bloco, Horario } from '@/models/bloco';
 import type { Materia } from '@/models/materia';
 import { dataCurta, DIAS_SEMANA } from '@/models/semana';
-import { ROTULO_STATUS } from '@/models/tarefa';
+import { colunaDe, quadroDe } from '@/models/quadro';
 import { usePlanner } from '@/viewmodels/usePlanner';
 import botoes from '@/views/comum/Botao.module.css';
 import { Dialogo } from '@/views/comum/Dialogo';
@@ -93,7 +93,7 @@ export function PlannerView() {
                   <ul className={estilos.prazos} aria-label="Tarefas com prazo">
                     {prazos.map((tarefa) => (
                       <li key={tarefa.id}>
-                        Prazo: {tarefa.titulo} ({ROTULO_STATUS[tarefa.status]})
+                        Prazo: {tarefa.titulo} ({colunaDe(quadroDe(materia), tarefa.status).nome})
                       </li>
                     ))}
                   </ul>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Tarefa } from '@/models/tarefa';
 import { LIMITES } from '@/models/validacao';
 import type { DadosTarefa } from '@/viewmodels/useKanban';
-import { Campo } from '@/views/comum/Campo';
+import { AreaTexto, Campo } from '@/views/comum/Campo';
 import { Dialogo } from '@/views/comum/Dialogo';
 
 interface Props {
@@ -15,12 +15,13 @@ interface Props {
 export function FormularioTarefa({ tarefa, aoSalvar, aoFechar }: Props) {
   const [titulo, definirTitulo] = useState(tarefa?.titulo ?? '');
   const [prazo, definirPrazo] = useState(tarefa?.prazo ?? '');
+  const [descricao, definirDescricao] = useState(tarefa?.descricao ?? '');
 
   return (
     <Dialogo
       titulo={tarefa ? 'Editar tarefa' : 'Nova tarefa'}
       confirmar={tarefa ? 'Salvar' : 'Adicionar'}
-      aoConfirmar={() => aoSalvar({ titulo, prazo: prazo || null })}
+      aoConfirmar={() => aoSalvar({ titulo, prazo: prazo || null, descricao: descricao.trim() })}
       aoFechar={aoFechar}
     >
       <Campo
@@ -31,6 +32,15 @@ export function FormularioTarefa({ tarefa, aoSalvar, aoFechar }: Props) {
         autoFocus
         onChange={(evento) => {
           definirTitulo(evento.target.value);
+        }}
+      />
+      <AreaTexto
+        rotulo="Descrição (opcional)"
+        rows={3}
+        value={descricao}
+        maxLength={LIMITES.descricaoTarefa}
+        onChange={(evento) => {
+          definirDescricao(evento.target.value);
         }}
       />
       <Campo

@@ -1,4 +1,6 @@
 import { esquemaMateria, type Materia } from '@/models/materia';
+import { esquemaQuadro, type Quadro } from '@/models/quadro';
+import { moverTarefasDeEtapasRemovidas } from './etapas';
 import { banco } from './banco';
 import { ErroPersistencia, executar } from './erros';
 import { compararTexto, type Lista, validarLista } from './leitura';
@@ -32,6 +34,19 @@ export const repositorioMaterias = {
         if (!atual) throw new ErroPersistencia('naoEncontrado');
         const materia = esquemaMateria.parse({ ...atual, ...mudancas, id });
         await banco.materias.put(materia);
+        return materia;
+      }),
+    ),
+
+  /** Grava o quadro; tarefas de etapas removidas vão para o fim da primeira. */
+  personalizarQuadro: (id: string, quadro: Quadro): Promise<Materia> =>
+    executar(() =>
+      banco.transaction('rw', banco.materias, banco.tarefas, async () => {
+        const atual = await banco.materias.get(id);
+        if (!atual) throw new ErroPersistencia('naoEncontrado');
+        const materia = esquemaMateria.parse({ ...atual, quadro: esquemaQuadro.parse(quadro) });
+        await banco.materias.put(materia);
+        await moverTarefasDeEtapasRemovidas(id, esquemaQuadro.parse(quadro));
         return materia;
       }),
     ),

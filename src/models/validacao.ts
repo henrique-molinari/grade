@@ -11,6 +11,7 @@ export { z };
 export const LIMITES = {
   nomeMateria: 80,
   tituloTarefa: 200,
+  descricaoTarefa: 2_000,
   tituloResumo: 200,
   textoResumo: 200_000,
   enunciado: 2_000,

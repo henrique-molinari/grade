@@ -1,4 +1,4 @@
-import { STATUS_TAREFA, type StatusTarefa, type Tarefa } from '@/models/tarefa';
+import type { StatusTarefa, Tarefa } from '@/models/tarefa';
 
 /**
  * Onde o cartão deve ficar ao ser solto sobre uma coluna (fim dela) ou sobre outro cartão
@@ -8,11 +8,12 @@ export function destinoDoArraste(
   tarefas: Tarefa[],
   arrastada: string,
   alvo: string,
+  colunas: readonly string[],
 ): { status: StatusTarefa; posicao: number } | null {
   const tarefa = tarefas.find((t) => t.id === arrastada);
   if (!tarefa || arrastada === alvo) return null;
 
-  const coluna = STATUS_TAREFA.find((status) => status === alvo);
+  const coluna = colunas.find((status) => status === alvo);
   if (coluna) {
     if (coluna === tarefa.status) return null;
     return { status: coluna, posicao: tarefas.filter((t) => t.status === coluna).length };

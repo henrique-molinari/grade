@@ -24,6 +24,7 @@ export function dadosDeExemplo(hoje: string, novoId: () => string) {
     status: StatusTarefa,
     dias: number | null,
     ordem = 0,
+    descricao = '',
   ): Tarefa => ({
     id: novoId(),
     materiaId: dona.id,
@@ -31,6 +32,7 @@ export function dadosDeExemplo(hoje: string, novoId: () => string) {
     status,
     ordem,
     prazo: dias === null ? null : somarDias(hoje, dias),
+    ...(descricao && { descricao }),
   });
 
   const bloco = (dona: Materia, depois: number, inicio: string, fim: string): Bloco => ({
@@ -59,7 +61,7 @@ export function dadosDeExemplo(hoje: string, novoId: () => string) {
   return {
     materias: [calculo, historia, redes],
     tarefas: [
-      tarefa(calculo, 'Lista 3 de derivadas', 'aFazer', 1),
+      tarefa(calculo, 'Lista 3 de derivadas', 'aFazer', 1, 0, 'Exercícios 1 a 12 do capítulo 3.'),
       tarefa(calculo, 'Revisar limites', 'fazendo', 3),
       tarefa(historia, 'Ler capítulo sobre a Era Vargas', 'aFazer', -1),
       tarefa(historia, 'Fichamento entregue', 'feito', null),

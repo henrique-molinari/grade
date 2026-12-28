@@ -1,24 +1,16 @@
 import { esquemaId, LIMITES, textoObrigatorio, z } from './validacao';
 
-/** Colunas do kanban, na ordem de exibição. */
-export const STATUS_TAREFA = ['aFazer', 'fazendo', 'revisar', 'feito'] as const;
-
-export const ROTULO_STATUS: Record<(typeof STATUS_TAREFA)[number], string> = {
-  aFazer: 'A fazer',
-  fazendo: 'Fazendo',
-  revisar: 'Revisar',
-  feito: 'Feito',
-};
-
 export const esquemaTarefa = z.strictObject({
   id: esquemaId,
   materiaId: esquemaId,
   titulo: textoObrigatorio('Título da tarefa', LIMITES.tituloTarefa),
-  status: z.enum(STATUS_TAREFA),
+  /** Id da etapa no quadro da matéria. */
+  status: z.string().min(1).max(40),
   /** Posição na coluna; pode ter lacunas. */
   ordem: z.int().nonnegative(),
   /** Dia local AAAA-MM-DD, sem hora nem fuso; null é sem prazo. */
   prazo: z.iso.date('Prazo: informe uma data válida.').nullable(),
+  descricao: z.string().max(LIMITES.descricaoTarefa, 'Descrição: texto longo demais.').optional(),
 });
 
 export type Tarefa = z.infer<typeof esquemaTarefa>;

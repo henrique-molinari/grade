@@ -5,6 +5,7 @@
   padding-inline: var(--espaco-4);
   border: 1px solid var(--cor-primaria);
   border-radius: var(--raio-controle);
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -14,7 +15,8 @@
 }
 
 .secundario {
-  background: var(--cor-fundo);
+  border-color: var(--cor-borda);
+  background: var(--cor-superficie);
   color: var(--cor-texto);
 }
 

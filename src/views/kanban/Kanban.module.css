@@ -7,8 +7,9 @@
 
 .coluna {
   padding: var(--espaco-3);
-  border: 1px solid var(--cor-borda);
+  border: 1px solid var(--cor-linha);
   border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra);
   background: var(--cor-superficie);
 }
 

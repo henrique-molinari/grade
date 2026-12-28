@@ -10,8 +10,10 @@
 .secao {
   align-self: stretch;
   padding: var(--espaco-4);
-  border: 1px solid var(--cor-borda);
+  border: 1px solid var(--cor-linha);
   border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra);
+  background: var(--cor-superficie);
 }
 
 .secao h2 {

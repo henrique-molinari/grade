@@ -6,8 +6,9 @@ import type { Questao } from '@/models/questao';
 import type { Resumo } from '@/models/resumo';
 import type { Tarefa } from '@/models/tarefa';
 import type { Tentativa } from '@/models/tentativa';
+import { nomeDoBanco } from './sessao';
 
-class Banco extends Dexie {
+export class Banco extends Dexie {
   declare readonly materias: Table<Materia, string>;
   declare readonly tarefas: Table<Tarefa, string>;
   declare readonly resumos: Table<Resumo, string>;
@@ -16,8 +17,8 @@ class Banco extends Dexie {
   declare readonly tentativas: Table<Tentativa, string>;
   declare readonly audios: Table<Audio, string>;
 
-  constructor() {
-    super('grade');
+  constructor(nome: string) {
+    super(nome);
     // Versão publicada não se edita: mudança de esquema entra como version(2) com upgrade().
     // Toda tabela além de materias precisa do índice materiaId, usado na exclusão em cascata.
     this.version(1).stores({
@@ -32,4 +33,4 @@ class Banco extends Dexie {
   }
 }
 
-export const banco = new Banco();
+export const banco = new Banco(nomeDoBanco());

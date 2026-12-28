@@ -1,7 +1,11 @@
 // Cópia síncrona em localStorage: é o que dá tempo de gravar quando a página está saindo.
 import { esquemaRascunho, type RascunhoLocal } from '@/models/rascunho';
 
-const PREFIXO = 'grade:rascunho:';
+import { BANCO_ORIGINAL, nomeDoBanco } from './sessao';
+
+// Separado por conta: limpar as órfãs de uma não pode apagar as cópias de outra.
+const conta = nomeDoBanco();
+const PREFIXO = conta === BANCO_ORIGINAL ? 'grade:rascunho:' : `grade:rascunho@${conta}:`;
 const chaveDe = (resumoId: string, copia: string) => `${PREFIXO}${resumoId}:${copia}`;
 
 function chavesDo(resumoId: string): string[] {

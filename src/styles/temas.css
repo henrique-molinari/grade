@@ -1,14 +1,17 @@
 /* Pares de texto e fundo são conferidos por testes/contraste.test.ts (WCAG AA). */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  --cor-fundo: #ffffff;
-  --cor-superficie: #f5f5f5;
-  --cor-texto: #000000;
-  --cor-texto-secundario: #595959;
-  --cor-borda: #767676;
-  --cor-primaria: #000000;
+  --cor-fundo: #f6f6fb;
+  --cor-superficie: #ffffff;
+  --cor-texto: #17172b;
+  --cor-texto-secundario: #55556d;
+  --cor-borda: #7a7a92;
+  --cor-linha: #e2e2ee;
+  --cor-suave: #ebeafd;
+  --cor-primaria: #4338ca;
   --cor-sobre-primaria: #ffffff;
+  --sombra: 0 1px 2px rgb(23 23 43 / 6%), 0 6px 20px rgb(23 23 43 / 6%);
 
   --espaco-1: 0.25rem;
   --espaco-2: 0.5rem;
@@ -17,7 +20,7 @@
   --espaco-6: 1.5rem;
   --espaco-8: 2rem;
 
-  --raio-controle: 0.5rem;
+  --raio-controle: 0.625rem;
   --raio-cartao: 1rem;
   --alvo-toque: 2.75rem;
   --largura-conteudo: 72rem;
@@ -25,14 +28,17 @@
   --fonte: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --cor-fundo: #000000;
-    --cor-superficie: #121212;
-    --cor-texto: #ffffff;
-    --cor-texto-secundario: #b3b3b3;
-    --cor-borda: #8a8a8a;
-    --cor-primaria: #ffffff;
-    --cor-sobre-primaria: #000000;
-  }
+:root[data-tema='escuro'] {
+  color-scheme: dark;
+
+  --cor-fundo: #101017;
+  --cor-superficie: #1a1a22;
+  --cor-texto: #f1f1f8;
+  --cor-texto-secundario: #b5b5ca;
+  --cor-borda: #7e7e96;
+  --cor-linha: #2e2e3c;
+  --cor-suave: #262550;
+  --cor-primaria: #a5b4fc;
+  --cor-sobre-primaria: #15153a;
+  --sombra: 0 1px 2px rgb(0 0 0 / 40%), 0 6px 20px rgb(0 0 0 / 30%);
 }

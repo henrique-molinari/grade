@@ -9,6 +9,7 @@ import { Mensagem } from '@/views/comum/Mensagem';
 import { RegistrosInvalidos } from '@/views/comum/RegistrosInvalidos';
 import { CartaoMateria } from './CartaoMateria';
 import { FormularioMateria } from './FormularioMateria';
+import { Painel } from './Painel';
 import estilos from './Inicio.module.css';
 
 type Janela = { tipo: 'criar' } | { tipo: 'editar' | 'excluir'; materia: Materia };
@@ -56,6 +57,7 @@ export function InicioView() {
         </Mensagem>
       ) : (
         <>
+          <Painel materias={materias} />
           <div className={lista.barra}>
             <h1>Matérias</h1>
             {novaMateria}

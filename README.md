@@ -43,6 +43,8 @@ A **Grade** é um planner de estudos. Cada matéria ganha uma cor e reúne o qua
 
 | Área | O que faz |
 | --- | --- |
+| **Conta** | Entrar com e-mail e senha, cada conta com os seus dados. **Login teste** preenche uma conta com exemplos. |
+| **Início** | Números, horários de hoje e prazos dos próximos 7 dias. |
 | **Matérias** | Criar, editar e excluir, com 10 cores. Excluir apaga junto tudo o que é da matéria. |
 | **Kanban** | Colunas a fazer, fazendo, revisar e feito, com prazo opcional. Mover arrastando ou pelo teclado. |
 | **Resumos** | Vários por matéria, com salvamento automático. |
@@ -51,7 +53,7 @@ A **Grade** é um planner de estudos. Cada matéria ganha uma cor e reúne o qua
 | **Áudios** | Gravar, ouvir, renomear e excluir resumos falados. |
 | **Seus dados** | Exportar e importar tudo em um arquivo JSON. |
 
-Há tema claro e escuro, que segue o sistema, e o app pode ser instalado como PWA.
+Há tema claro e escuro, que começa pelo do sistema e pode ser trocado na barra, e o app pode ser instalado como PWA.
 
 ## Início rápido
 
@@ -95,7 +97,9 @@ As regras de negócio estão em [docs/regras-de-negocio.md](docs/regras-de-negoc
 
 ## Privacidade
 
-Não há servidor, conta nem telemetria: nada do que você escreve ou grava é enviado para fora. O microfone só é pedido quando você começa a gravar.
+Não há servidor nem telemetria: nada do que você escreve ou grava é enviado para fora. O microfone só é pedido quando você começa a gravar.
+
+A conta existe só no navegador em que foi criada. A senha é guardada como hash (PBKDF2), mas **os dados não são criptografados**: o login separa as contas, não protege de quem tem acesso ao aparelho. A primeira conta criada fica com o que já havia no navegador.
 
 Os dados moram no navegador. **Limpar os dados do site apaga tudo**, então exporte uma cópia de vez em quando na página **Dados**.
 
@@ -108,6 +112,7 @@ O build é estático. A hospedagem precisa devolver `index.html` nas rotas inter
 ## Limitações conhecidas
 
 - Não há sincronização entre dispositivos; use exportar e importar.
+- Não há recuperação de senha.
 - Gravação e reprodução de áudio ainda não foram testadas com microfone real, nem no Safari e no Firefox.
 - O uso em celular foi testado em tela simulada, não em aparelho.
 

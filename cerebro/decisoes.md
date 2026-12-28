@@ -4,7 +4,7 @@ status: aceita
 resumo: "Decisões do produto e da técnica, com o motivo e as alternativas de cada uma."
 tags: [decisao]
 criado: 2026-12-27
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 ---
 
 # Decisões (2026-12-27)
@@ -86,3 +86,6 @@ A exportação gera um único arquivo JSON com todos os dados; o áudio vai em b
 
 ## Zustand removido (M8)
 Instalado no M0 e sem uso até o M8, foi removido: pacote, lockfile, regra do lint e licença. O estado das telas fica nos viewmodels e no banco local; não há estado global. Motivo: dependência sem uso. Não há registro de outra opção avaliada. Ver [[dependencias]] e [[arquitetura-mvvm]].
+
+## Login local, sem servidor (2026-12-28, RN-016 e RN-017)
+Contas com e-mail e senha ficam no próprio navegador, cada uma com o seu banco. A senha é guardada como hash PBKDF2; os dados não são criptografados. Motivo: o aplicativo não tem servidor. Alternativa não adotada: autenticação em servidor com sincronização, que exigiria backend e mudaria a privacidade do produto. Ver [[grade]] e [[arquitetura-mvvm]].

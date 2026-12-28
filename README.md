@@ -101,6 +101,8 @@ Os dados moram no navegador. **Limpar os dados do site apaga tudo**, então expo
 
 ## Publicação
 
+Publicado em <https://grade.guaxim.com>. O `Dockerfile` gera o build e o serve com o `nginx.conf`, que já cuida das rotas internas e dos cabeçalhos abaixo.
+
 O build é estático. A hospedagem precisa devolver `index.html` nas rotas internas e, de preferência, enviar os cabeçalhos `Content-Security-Policy: frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Strict-Transport-Security` e `Permissions-Policy: microphone=(self)`.
 
 ## Limitações conhecidas

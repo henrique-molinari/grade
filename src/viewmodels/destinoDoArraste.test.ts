@@ -11,6 +11,7 @@ const tarefa = (id: string, status: StatusTarefa, ordem: number): Tarefa => ({
   prazo: null,
 });
 
+const colunas = ['aFazer', 'fazendo', 'revisar', 'feito'];
 const tarefas = [tarefa('a', 'aFazer', 0), tarefa('b', 'aFazer', 1), tarefa('c', 'feito', 0)];
 
 describe('destino do arraste', () => {
@@ -21,7 +22,7 @@ describe('destino do arraste', () => {
     ['a', 'feito', { status: 'feito', posicao: 1 }],
     ['a', 'revisar', { status: 'revisar', posicao: 0 }],
   ])('%s sobre %s', (arrastada, alvo, esperado) => {
-    expect(destinoDoArraste(tarefas, arrastada, alvo)).toEqual(esperado);
+    expect(destinoDoArraste(tarefas, arrastada, alvo, colunas)).toEqual(esperado);
   });
 
   it.each([
@@ -30,6 +31,6 @@ describe('destino do arraste', () => {
     ['a', 'sumiu'],
     ['sumiu', 'a'],
   ])('nada muda para %s sobre %s', (arrastada, alvo) => {
-    expect(destinoDoArraste(tarefas, arrastada, alvo)).toBeNull();
+    expect(destinoDoArraste(tarefas, arrastada, alvo, colunas)).toBeNull();
   });
 });

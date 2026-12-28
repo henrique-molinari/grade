@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -30,6 +30,8 @@ const titulos = (nome: string) =>
     .queryAllByRole('heading', { level: 3 })
     .map((h) => h.textContent);
 
+const acoes = (titulo: string) => clicar(`Ações de ${titulo}`);
+
 const criar = (titulo: string) => repositorioTarefas.criar({ materiaId, titulo, prazo: null });
 
 const semDialogo = () =>
@@ -43,7 +45,7 @@ beforeEach(async () => {
 });
 
 describe('kanban', () => {
-  it('mostra as quatro colunas na ordem', async () => {
+  it('mostra as quatro colunas padrão na ordem', async () => {
     abrir();
     await screen.findByRole('button', { name: 'Nova tarefa' });
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
@@ -82,6 +84,7 @@ describe('kanban', () => {
   it('edita título e remove o prazo', async () => {
     await repositorioTarefas.criar({ materiaId, titulo: 'Ler', prazo: '2027-01-10' });
     abrir();
+    await acoes('Ler');
     await clicar('Editar Ler');
     await userEvent.clear(screen.getByLabelText('Título'));
     await userEvent.type(screen.getByLabelText('Título'), 'Reler');
@@ -96,6 +99,8 @@ describe('kanban', () => {
     await criar('Um');
     await criar('Dois');
     const tela = abrir();
+    await acoes('Um');
+    await acoes('Dois');
     await clicar('Subir Dois');
     await waitFor(() => {
       expect(titulos('A fazer')).toEqual(['Dois', 'Um']);
@@ -107,7 +112,7 @@ describe('kanban', () => {
     expect(await screen.findByText('“Um” movida para Feito, posição 1.')).toBeInTheDocument();
     tela.unmount();
     abrir();
-    await screen.findByLabelText('Coluna de Um');
+    await screen.findByRole('button', { name: 'Ações de Um' });
     expect(titulos('A fazer')).toEqual(['Dois']);
     expect(titulos('Feito')).toEqual(['Um']);
   });
@@ -116,7 +121,8 @@ describe('kanban', () => {
     await criar('Um');
     await criar('Dois');
     abrir();
-    await screen.findByLabelText('Coluna de Um');
+    await acoes('Um');
+    await acoes('Dois');
     vi.spyOn(repositorioTarefas, 'mover').mockReturnValue(new Promise<void>(() => undefined));
     await clicar('Subir Dois');
     await userEvent.selectOptions(screen.getByLabelText('Coluna de Um'), 'Feito');
@@ -126,6 +132,7 @@ describe('kanban', () => {
   it('exclui só depois de confirmar', async () => {
     await criar('Ler');
     abrir();
+    await acoes('Ler');
     await clicar('Excluir Ler');
     await clicar('Cancelar');
     expect(titulos('A fazer')).toEqual(['Ler']);
@@ -155,12 +162,69 @@ describe('kanban', () => {
   it('mostra o erro quando a gravação falha e mantém a tarefa no lugar', async () => {
     await criar('Ler');
     abrir();
-    await screen.findByLabelText('Coluna de Ler');
+    await acoes('Ler');
     vi.spyOn(banco.tarefas, 'bulkPut').mockRejectedValue(
       new DOMException('x', 'QuotaExceededError'),
     );
     await userEvent.selectOptions(screen.getByLabelText('Coluna de Ler'), 'Feito');
     expect(await screen.findByRole('alert')).toHaveTextContent('Não há espaço livre');
     expect(titulos('A fazer')).toEqual(['Ler']);
+  });
+
+  it('renomeia, adiciona e remove etapas sem perder tarefas, e lembra a exibição', async () => {
+    await repositorioTarefas.criar({
+      materiaId,
+      titulo: 'Ler',
+      prazo: null,
+      descricao: 'Capítulo 2',
+      status: 'revisar',
+    });
+    const tela = abrir();
+    expect(await screen.findByText('Capítulo 2')).toBeInTheDocument();
+    await clicar('Personalizar quadro');
+    await userEvent.clear(screen.getByLabelText('Nome da etapa 4'));
+    await userEvent.type(screen.getByLabelText('Nome da etapa 4'), 'Concluído');
+    await clicar('Remover Revisar');
+    await clicar('Adicionar etapa');
+    await userEvent.click(screen.getByLabelText('Só o título'));
+    await userEvent.click(screen.getByLabelText('Uma embaixo da outra'));
+    await clicar('Salvar');
+    await semDialogo();
+    tela.unmount();
+    abrir();
+    await screen.findByRole('button', { name: 'Ações de Ler' });
+    expect(titulos('A fazer')).toEqual(['Ler']);
+    expect(screen.queryByText('Capítulo 2')).not.toBeInTheDocument();
+    const salvo = await repositorioMaterias.obter(materiaId);
+    expect(salvo?.quadro?.layout).toBe('empilhado');
+    expect(salvo?.quadro?.colunas.map((c) => c.nome)).toEqual([
+      'A fazer',
+      'Fazendo',
+      'Concluído',
+      'Nova etapa',
+    ]);
+    expect((await repositorioTarefas.listar(materiaId)).itens[0]?.status).toBe('aFazer');
+  });
+
+  it('aplica as cores escolhidas, com texto legível sobre o fundo, e restaura', async () => {
+    await criar('Ler');
+    abrir();
+    await clicar('Personalizar quadro');
+    fireEvent.input(screen.getByLabelText('Cor da etapa A fazer'), {
+      target: { value: '#000000' },
+    });
+    fireEvent.input(screen.getByLabelText('Título das tarefas'), { target: { value: '#ff0000' } });
+    await clicar('Salvar');
+    await semDialogo();
+    expect(coluna('A fazer').style.getPropertyValue('--etapa-fundo')).toBe('#000000');
+    expect(coluna('A fazer').style.getPropertyValue('--etapa-texto')).toBe('#FFFFFF');
+    const cartao = within(coluna('A fazer')).getByRole('listitem');
+    expect(cartao.style.getPropertyValue('--cor-titulo')).toBe('#ff0000');
+
+    await clicar('Personalizar quadro');
+    await clicar('Restaurar todas as cores');
+    await clicar('Salvar');
+    await semDialogo();
+    expect(coluna('A fazer').style.getPropertyValue('--etapa-fundo')).toBe('');
   });
 });

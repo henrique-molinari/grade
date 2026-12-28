@@ -267,7 +267,7 @@ describe('ordem das tarefas', () => {
   it('recusa coluna inválida sem gravar nada', async () => {
     const { ids, materiaId } = await tresTarefas();
     const antes = await repositorioTarefas.listar(materiaId);
-    await expect(repositorioTarefas.mover(ids[0], 'outra' as 'feito', 0)).rejects.toMatchObject(
+    await expect(repositorioTarefas.mover(ids[0], 'outra', 0)).rejects.toMatchObject(
       codigo('dadoInvalido'),
     );
     expect(await repositorioTarefas.listar(materiaId)).toEqual(antes);

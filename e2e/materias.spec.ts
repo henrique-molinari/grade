@@ -39,7 +39,7 @@ async function criarMateria(page: Page, nome: string) {
 async function criarTarefa(page: Page, titulo: string) {
   await page.getByRole('button', { name: 'Nova tarefa' }).click();
   await page.getByLabel('Título').fill(titulo);
-  await page.getByRole('button', { name: 'Adicionar' }).click();
+  await page.getByRole('button', { name: 'Adicionar', exact: true }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
 }
 
@@ -154,8 +154,14 @@ test('move tarefas por arraste e por teclado, mantém a ordem e exclui', async (
   await page.goto('/');
   await criarMateria(page, 'Física');
   await page.getByRole('link', { name: 'Física' }).click();
+  // Empilhado, para todas as etapas estarem na largura da tela ao arrastar.
+  await page.getByRole('button', { name: 'Personalizar quadro' }).click();
+  await page.getByLabel('Uma embaixo da outra').check();
+  await page.getByRole('button', { name: 'Salvar' }).click();
   await criarTarefa(page, 'Um');
   await criarTarefa(page, 'Dois');
+  const acoes = (titulo: string) =>
+    page.getByRole('button', { name: `Ações de ${titulo}` }).click();
 
   // Reordena arrastando na mesma coluna.
   await arrastar(page, 'Dois', coluna(page, 'A fazer').getByRole('listitem').first());
@@ -184,6 +190,7 @@ test('move tarefas por arraste e por teclado, mantém a ordem e exclui', async (
   await expect(titulos(page, 'Fazendo')).toHaveText(['Um']);
 
   // Alternativa sem arrastar.
+  await acoes('Dois');
   await page.getByLabel('Coluna de Dois').focus();
   await page.getByLabel('Coluna de Dois').selectOption('feito');
   await expect(titulos(page, 'Feito')).toHaveText(['Dois']);
@@ -192,6 +199,7 @@ test('move tarefas por arraste e por teclado, mantém a ordem e exclui', async (
   await page.reload();
   await expect(titulos(page, 'Feito')).toHaveText(['Dois']);
 
+  await acoes('Dois');
   await page.getByRole('button', { name: 'Excluir Dois' }).focus();
   await page.keyboard.press('Enter');
   await page.getByRole('dialog').getByRole('button', { name: 'Excluir' }).click();

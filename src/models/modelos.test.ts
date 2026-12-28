@@ -75,7 +75,7 @@ describe('recusa', () => {
     ],
     ['cor fora da lista', esquemaMateria, { ...materia, cor: '#123456' }, 'cor'],
     ['campo desconhecido', esquemaMateria, { ...materia, extra: 1 }, ''],
-    ['status desconhecido', esquemaTarefa, { ...tarefa, status: 'estudando' }, 'status'],
+    ['etapa vazia', esquemaTarefa, { ...tarefa, status: '' }, 'status'],
     ['ordem negativa', esquemaTarefa, { ...tarefa, ordem: -1 }, 'ordem'],
     ['data inexistente', esquemaTarefa, { ...tarefa, prazo: '2027-02-29' }, 'prazo'],
     ['prazo com hora', esquemaTarefa, { ...tarefa, prazo: '2027-02-28T10:00:00Z' }, 'prazo'],

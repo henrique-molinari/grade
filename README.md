@@ -46,7 +46,7 @@ A **Grade** é um planner de estudos. Cada matéria ganha uma cor e reúne o qua
 | **Conta** | Entrar com e-mail e senha, cada conta com os seus dados. **Login teste** preenche uma conta com exemplos. |
 | **Início** | Números, horários de hoje e prazos dos próximos 7 dias. |
 | **Matérias** | Criar, editar e excluir, com 10 cores. Excluir apaga junto tudo o que é da matéria. |
-| **Kanban** | Colunas a fazer, fazendo, revisar e feito, com prazo opcional. Mover arrastando ou pelo teclado. |
+| **Kanban** | Etapas renomeáveis, que dá para adicionar, remover e reordenar; lado a lado ou empilhadas; cartão só com o título ou completo; cores próprias para cada etapa, cartões, títulos, descrição e prazo; arrastar com o dedo, o mouse ou o teclado. |
 | **Resumos** | Vários por matéria, com salvamento automático. |
 | **Planner** | Grade semanal de blocos de estudo, aviso de horários sobrepostos e tarefas com prazo no dia. |
 | **Exercícios** | Questões de múltipla escolha criadas por você, prática com correção e histórico. |

@@ -89,3 +89,6 @@ Instalado no M0 e sem uso até o M8, foi removido: pacote, lockfile, regra do li
 
 ## Login local, sem servidor (2026-12-28, RN-016 e RN-017)
 Contas com e-mail e senha ficam no próprio navegador, cada uma com o seu banco. A senha é guardada como hash PBKDF2; os dados não são criptografados. Motivo: o aplicativo não tem servidor. Alternativa não adotada: autenticação em servidor com sincronização, que exigiria backend e mudaria a privacidade do produto. Ver [[grade]] e [[arquitetura-mvvm]].
+
+## Quadro personalizável por matéria (2026-12-28, RN-018 e RN-019)
+As etapas, a disposição e a exibição do cartão ficam num campo opcional da matéria, então não há mudança de esquema no banco e a cópia exportada leva o quadro junto. No toque, o arraste começa ao segurar o cartão, para o dedo continuar rolando a tela. Ver [[m3-kanban]] e [[m2-materias]].

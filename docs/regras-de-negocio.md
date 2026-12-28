@@ -5,7 +5,7 @@ Cada regra tem um só lugar no código, marcado com o identificador.
 | ID | Regra | Onde |
 | --- | --- | --- |
 | RN-001 | Excluir uma matéria exclui tudo que é dela, numa única transação: ou sai tudo, ou nada. | `src/repositories/materias.ts` |
-| RN-002 | Tarefa nova entra no fim da coluna "a fazer". | `src/models/tarefa.ts` |
+| RN-002 | Tarefa nova entra no fim da primeira etapa, ou da etapa em que foi pedida. | `src/models/tarefa.ts` |
 | RN-003 | Tarefa movida ocupa a posição escolhida (além do fim, vai para o fim) e a coluna de destino é renumerada. | `src/models/tarefa.ts` |
 | RN-004 | Só se cria item para uma matéria que existe. | `src/repositories/itensDaMateria.ts` |
 | RN-005 | Toda questão tem exatamente uma alternativa correta. | `src/models/questao.ts` |
@@ -21,3 +21,5 @@ Cada regra tem um só lugar no código, marcado com o identificador.
 | RN-015 | A importação grava tudo numa transação e só substitui o que já existe quando a pessoa pede; nada é apagado. | `src/repositories/copia.ts` |
 | RN-016 | A primeira conta criada no aparelho fica com os dados que já existiam; as demais começam vazias, em banco próprio. | `src/repositories/contas.ts` |
 | RN-017 | E-mail não se repete no aparelho (sem diferenciar maiúsculas) e a senha tem de 8 a 128 caracteres. | `src/models/conta.ts` |
+| RN-018 | O quadro de uma matéria tem de 2 a 12 etapas, sem nomes repetidos. Tarefas de etapa removida vão para a primeira. | `src/models/quadro.ts` |
+| RN-019 | A última etapa do quadro é a de concluídas. | `src/models/quadro.ts` |

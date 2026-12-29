@@ -1,15 +1,15 @@
 ---
 tipo: estado
 status: ativo
-resumo: "Situação dos módulos M0 a M8 e pendências abertas em 2026-12-27, com a entrega concluída."
+resumo: "Versão web publicada, com contas no servidor, e pendências abertas em 2026-12-28."
 tags: [estado]
 criado: 2026-12-27
-atualizado: 2026-12-27
+atualizado: 2026-12-28
 ---
 
-# Estado (2026-12-27)
+# Estado (2026-12-28)
 
-A base web do [[grade]] está na branch `development`, com todos os módulos planejados concluídos: M0 (commits `41a89c9` a `157541e`), M1 (`677a313`, `61ef24f` e `817018b`), M2 e M3 (`d02f8f0` e `61aa6bf`), M4, M5 e M6 (`1ef983e` e `688e681`), M7 e M8 (`52709d1` e `95d0e8c`) e o README padronizado (`ad89401`). O aplicativo cadastra, edita e exclui matérias; gerencia tarefas no kanban; escreve resumos em texto com salvamento automático; grava, ouve e gerencia áudios por matéria; monta o planner semanal; cadastra e pratica exercícios; exporta e importa todos os dados em JSON. Tudo grava no navegador, sem servidor.
+A versão web do [[grade]] está nas branches `development` e `main` (iguais) e publicada em <https://grade.guaxim.com>. Os módulos planejados estão concluídos, com todos os módulos planejados concluídos: M0 (commits `41a89c9` a `157541e`), M1 (`677a313`, `61ef24f` e `817018b`), M2 e M3 (`d02f8f0` e `61aa6bf`), M4, M5 e M6 (`1ef983e` e `688e681`), M7 e M8 (`52709d1` e `95d0e8c`) e o README padronizado (`ad89401`). O aplicativo cadastra, edita e exclui matérias; gerencia tarefas no kanban; escreve resumos em texto com salvamento automático; grava, ouve e gerencia áudios por matéria; monta o planner semanal; cadastra e pratica exercícios; exporta e importa todos os dados em JSON. O conteúdo dos estudos grava no navegador; um servidor próprio guarda as contas.
 
 | Módulo | Conteúdo | Situação |
 |---|---|---|
@@ -23,8 +23,16 @@ A base web do [[grade]] está na branch `development`, com todos os módulos pla
 | M7 | Áudio | concluído, ver [[m7-audio]] |
 | M8 | Dados, qualidade e entrega | concluído, ver [[m8-entrega]] |
 
+## Depois dos módulos (2026-12-28)
+- Contas no servidor, troca de senha por e-mail, tema claro e escuro e barra de navegação.
+- Quadro kanban personalizável, com etapas, disposição, cartões e cores (ver [[decisoes]]).
+- README no padrão dos outros repositórios, com telas em `docs/assets/`, e logo com as pontas do topo completadas.
+- Ponte com assistentes externos pronta só na branch local `feature/ponte-ia`: não enviada, não publicada e ainda sem o login no servidor.
+
 ## Pendências abertas
-- Hospedagem (baixa, de [[m8-entrega]] e [[m0-fundacao]]): `frame-ancestors`, `nosniff`, HSTS, `Permissions-Policy` (microfone só para a própria origem) e rota de retorno para `index.html`. Depende da escolha da hospedagem.
+- E-mail: a porta 25 está bloqueada no servidor, e faltam os registros SPF e DKIM no DNS. Até lá a troca de senha responde que o envio está indisponível.
+- GitHub: o relato privado de vulnerabilidade, citado no `SECURITY.md`, precisa ser ligado nas configurações do repositório.
+- O e-mail não é confirmado no cadastro, e não há sincronização entre aparelhos.
 - Memória ao exportar e importar perto de 200 MB de áudio, em celular: não medida ([[m8-entrega]]).
 - Rascunho: os campos `base` e `enviado` não têm tamanho máximo próprio (baixa, de [[m4-resumos]]).
 - Exercícios: "todas respondidas" sem identificador de regra; falha ao gravar o resultado não permite regravar a rodada (baixa, de [[m6-exercicios]]).
@@ -35,7 +43,6 @@ A base web do [[grade]] está na branch `development`, com todos os módulos pla
 ## Não verificado em navegador real
 - Microfone real: gravar 10 s, ouvir, sair da aba gravando e ver o indicador do microfone apagar ([[m7-audio]]).
 - Safari, Firefox e celular real. Gravação ao sair ou ocultar a página em Safari e iOS (`beforeunload` não é confiável nesses aparelhos).
-- Cabeçalhos de hospedagem (ver pendências acima).
 - Efeito de `navigator.storage.persist()`, leitor de tela real e toque em aparelho real.
 - Conflito entre duas abas reproduzido à mão no navegador: coberto por teste automatizado.
 

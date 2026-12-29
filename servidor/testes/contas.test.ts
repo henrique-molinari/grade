@@ -148,3 +148,18 @@ test('limita pedidos de troca para o mesmo e-mail', async () => {
   await new Promise((r) => setTimeout(r, 500));
   assert.ok(recebidas.length <= 3);
 });
+
+test('sem como enviar e-mail, avisa em vez de fingir que enviou', async () => {
+  const semEmail = criarAplicacao({ contas, estaticos, origem, emailDisponivel: () => false });
+  await new Promise<void>((pronto) => semEmail.listen(0, pronto));
+  const resposta = await fetch(
+    `http://localhost:${String((semEmail.address() as AddressInfo).port)}/api/esqueci`,
+    {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin: origem },
+      body: JSON.stringify({ email: 'ninguem@exemplo.com' }),
+    },
+  );
+  assert.equal(resposta.status, 503);
+  semEmail.close();
+});

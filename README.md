@@ -43,7 +43,7 @@ A **Grade** é um planner de estudos. Cada matéria ganha uma cor e reúne o qua
 
 | Área | O que faz |
 | --- | --- |
-| **Conta** | Entrar com e-mail e senha, cada conta com os seus dados. **Login teste** preenche uma conta com exemplos. |
+| **Conta** | Entrar com e-mail e senha e trocar a senha por um link enviado por e-mail. **Login teste** preenche uma conta com exemplos. |
 | **Início** | Números, horários de hoje e prazos dos próximos 7 dias. |
 | **Matérias** | Criar, editar e excluir, com 10 cores. Excluir apaga junto tudo o que é da matéria. |
 | **Kanban** | Etapas renomeáveis, que dá para adicionar, remover e reordenar; lado a lado ou empilhadas; cartão só com o título ou completo; cores próprias para cada etapa, cartões, títulos, descrição e prazo; arrastar com o dedo, o mouse ou o teclado. |
@@ -97,22 +97,36 @@ As regras de negócio estão em [docs/regras-de-negocio.md](docs/regras-de-negoc
 
 ## Privacidade
 
-Não há servidor nem telemetria: nada do que você escreve ou grava é enviado para fora. O microfone só é pedido quando você começa a gravar.
+O servidor guarda **só a conta**: nome, e-mail e o hash da senha (scrypt). Matérias, tarefas, resumos, áudios e exercícios **ficam no aparelho**, separados por conta, e não são enviados. Não há telemetria. O microfone só é pedido quando você começa a gravar.
 
-A conta existe só no navegador em que foi criada. A senha é guardada como hash (PBKDF2), mas **os dados não são criptografados**: o login separa as contas, não protege de quem tem acesso ao aparelho. A primeira conta criada fica com o que já havia no navegador.
-
-Os dados moram no navegador. **Limpar os dados do site apaga tudo**, então exporte uma cópia de vez em quando na página **Dados**.
+Os dados não são criptografados no aparelho: o login separa as contas, não protege de quem tem acesso a ele. **Limpar os dados do site apaga tudo**, então exporte uma cópia de vez em quando na página **Dados**.
 
 ## Publicação
 
-Publicado em <https://grade.guaxim.com>. O `Dockerfile` gera o build e o serve com o `nginx.conf`, que já cuida das rotas internas e dos cabeçalhos abaixo.
+Publicado em <https://grade.guaxim.com>. O `Dockerfile` compila o app e o serve com o servidor de [servidor/](servidor/), que também cuida das contas. Ele não tem dependências e precisa de um volume em `/data` (banco SQLite e chave DKIM).
 
-O build é estático. A hospedagem precisa devolver `index.html` nas rotas internas e, de preferência, enviar os cabeçalhos `Content-Security-Policy: frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Strict-Transport-Security` e `Permissions-Policy: microphone=(self)`.
+| Variável | Padrão | Para quê |
+| --- | --- | --- |
+| `APP_ORIGIN` | `https://grade.guaxim.com` | Endereço do app, usado nos links e na checagem de origem |
+| `MAIL_DOMAIN` | `guaxim.com` | Domínio do remetente e da assinatura DKIM |
+| `MAIL_FROM` | `grade@guaxim.com` | Remetente |
+| `DATA_DIR` | `./dados` | Onde ficam o banco e a chave |
+
+### E-mail
+
+A troca de senha é enviada pelo próprio servidor, direto ao destinatário, sem provedor. Para isso:
+
+1. A rede precisa permitir saída pela **porta 25** (o log do servidor diz se está liberada ao iniciar).
+2. O DNS do domínio precisa de três registros TXT:
+   - `@`: SPF com o IP de saída, por exemplo `v=spf1 ip4:SEU_IP -all`
+   - `grade._domainkey`: a chave DKIM, impressa no log ao iniciar
+   - `_dmarc`: `v=DMARC1; p=none`
+3. O IP deve ter DNS reverso. Sem ele, provedores grandes podem recusar ou marcar como spam.
 
 ## Limitações conhecidas
 
-- Não há sincronização entre dispositivos; use exportar e importar.
-- Não há recuperação de senha.
+- Não há sincronização entre dispositivos: a conta entra em qualquer um, mas os dados ficam onde foram criados. Use exportar e importar.
+- O e-mail de troca de senha depende da rede e do DNS (veja [E-mail](#e-mail)); o endereço não é confirmado no cadastro.
 - Gravação e reprodução de áudio ainda não foram testadas com microfone real, nem no Safari e no Firefox.
 - O uso em celular foi testado em tela simulada, não em aparelho.
 

@@ -92,3 +92,6 @@ Contas com e-mail e senha ficam no próprio navegador, cada uma com o seu banco.
 
 ## Quadro personalizável por matéria (2026-12-28, RN-018 e RN-019)
 As etapas, a disposição e a exibição do cartão ficam num campo opcional da matéria, então não há mudança de esquema no banco e a cópia exportada leva o quadro junto. No toque, o arraste começa ao segurar o cartão, para o dedo continuar rolando a tela. Ver [[m3-kanban]] e [[m2-materias]].
+
+## Contas no servidor e e-mail próprio (2026-12-28, RN-022)
+Substitui o login local. Um servidor sem dependências, em `servidor/`, guarda as contas em SQLite, com senha em scrypt e sessão em cookie, e serve o aplicativo no mesmo endereço. Os dados de estudo continuam no aparelho. O e-mail é entregue direto ao destinatário, assinado com DKIM, porque a escolha foi não usar provedor; a entrega depende da porta 25 e do DNS. Ver [[arquitetura-mvvm]] e [[grade]].

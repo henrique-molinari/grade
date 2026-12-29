@@ -19,7 +19,8 @@ Cada regra tem um só lugar no código, marcado com o identificador.
 | RN-013 | O áudio só é aceito quando o começo do arquivo é do formato declarado. | `src/models/audio.ts` |
 | RN-014 | Cada áudio tem até 50 MB e 4 horas; todos somados, até 200 MB, com aviso a partir de 80%. | `src/models/audio.ts` |
 | RN-015 | A importação grava tudo numa transação e só substitui o que já existe quando a pessoa pede; nada é apagado. | `src/repositories/copia.ts` |
-| RN-016 | A primeira conta criada no aparelho fica com os dados que já existiam; as demais começam vazias, em banco próprio. | `src/repositories/contas.ts` |
-| RN-017 | E-mail não se repete no aparelho (sem diferenciar maiúsculas) e a senha tem de 8 a 128 caracteres. | `src/models/conta.ts` |
+| RN-016 | A primeira conta usada no aparelho fica com os dados que já existiam; as demais têm banco próprio. Conta local antiga é reconhecida pelo e-mail. | `src/repositories/contas.ts` |
+| RN-017 | E-mail não se repete (sem diferenciar maiúsculas) e a senha tem de 8 a 128 caracteres. | `src/models/conta.ts`, `servidor/src/contas.ts` |
 | RN-018 | O quadro de uma matéria tem de 2 a 12 etapas, sem nomes repetidos. Tarefas de etapa removida vão para a primeira. | `src/models/quadro.ts` |
 | RN-019 | A última etapa do quadro é a de concluídas. | `src/models/quadro.ts` |
+| RN-022 | O link de troca de senha vale 30 minutos e uma só vez; trocar encerra todas as sessões. A resposta não revela se a conta existe. | `servidor/src/contas.ts` |

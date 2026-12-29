@@ -1,0 +1,10 @@
+.logo {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+}
+
+/* O desenho é de uma cor só: invertido, vira a versão branca. */
+:global(:root[data-tema='escuro']) .logo {
+  filter: invert(1);
+}

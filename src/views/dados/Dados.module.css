@@ -1,0 +1,39 @@
+.pagina,
+.secao,
+.arquivo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  align-items: flex-start;
+}
+
+.secao {
+  align-self: stretch;
+  padding: var(--espaco-4);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-cartao);
+  box-shadow: var(--sombra);
+  background: var(--cor-superficie);
+}
+
+.secao h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.arquivo {
+  max-width: 100%;
+}
+
+.arquivo input {
+  max-width: 100%;
+  min-height: var(--alvo-toque);
+  font: inherit;
+}
+
+.opcao {
+  display: flex;
+  gap: var(--espaco-2);
+  align-items: center;
+  min-height: var(--alvo-toque);
+}

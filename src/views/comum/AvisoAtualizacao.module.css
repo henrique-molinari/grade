@@ -1,0 +1,22 @@
+.aviso {
+  position: fixed;
+  right: var(--espaco-4);
+  bottom: calc(var(--espaco-4) + env(safe-area-inset-bottom));
+  left: var(--espaco-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-3);
+  align-items: center;
+  justify-content: space-between;
+  max-width: 30rem;
+  margin-inline: auto;
+  padding: var(--espaco-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-superficie);
+}
+
+.acoes {
+  display: flex;
+  gap: var(--espaco-2);
+}

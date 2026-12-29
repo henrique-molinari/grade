@@ -1,0 +1,27 @@
+.principal,
+.secundario {
+  min-height: var(--alvo-toque);
+  min-width: var(--alvo-toque);
+  padding-inline: var(--espaco-4);
+  border: 1px solid var(--cor-primaria);
+  border-radius: var(--raio-controle);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.principal {
+  background: var(--cor-primaria);
+  color: var(--cor-sobre-primaria);
+}
+
+.secundario {
+  border-color: var(--cor-borda);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+}
+
+.principal:disabled,
+.secundario:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

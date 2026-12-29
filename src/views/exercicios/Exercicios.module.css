@@ -1,0 +1,72 @@
+.lista,
+.pratica {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.questao {
+  min-width: 0;
+  margin: 0;
+  padding: var(--espaco-3);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-superficie);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.questao h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.questao legend {
+  padding-inline: var(--espaco-1);
+  font-weight: 700;
+}
+
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+  align-items: center;
+}
+
+.alternativa {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+}
+
+.escolha {
+  display: flex;
+  gap: var(--espaco-2);
+  align-items: center;
+  min-height: var(--alvo-toque);
+  cursor: pointer;
+}
+
+.escolha input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--cor-primaria);
+}
+
+.correcao,
+.resultado {
+  font-weight: 700;
+}
+
+.historico {
+  margin-top: var(--espaco-6);
+  overflow-wrap: anywhere;
+}
+
+.historico h2 {
+  font-size: 1.25rem;
+}

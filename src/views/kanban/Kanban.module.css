@@ -1,0 +1,256 @@
+/* Esteira: as etapas ficam lado a lado e o quadro rola para o lado. */
+.quadro {
+  display: flex;
+  gap: var(--espaco-3);
+  align-items: flex-start;
+  overflow-x: auto;
+  padding-bottom: var(--espaco-3);
+}
+
+.quadro .coluna {
+  flex: 1 0 min(15rem, 82%);
+}
+
+.empilhado {
+  flex-direction: column;
+  align-items: stretch;
+  overflow-x: visible;
+}
+
+.empilhado .coluna {
+  flex: none;
+}
+
+.coluna {
+  padding: var(--espaco-3);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-cartao);
+  background: var(--etapa-fundo, var(--cor-suave));
+  color: var(--etapa-texto, var(--cor-texto));
+}
+
+.cabecalho {
+  display: flex;
+  gap: var(--espaco-2);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--espaco-2);
+}
+
+.cabecalho h2 {
+  margin: 0;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.alvo {
+  border: 1px dashed var(--cor-primaria);
+}
+
+.contagem {
+  opacity: 0.75;
+  font-weight: 400;
+}
+
+.cartoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  min-height: var(--alvo-toque);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Sem seleção nem menu do sistema, para segurar e arrastar com o dedo. */
+.cartao {
+  padding: var(--espaco-1);
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio-controle);
+  background: var(--cartao-fundo, var(--cor-superficie));
+  color: var(--cartao-texto, var(--cor-texto));
+  box-shadow: var(--sombra);
+  cursor: grab;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.arrastando {
+  position: relative;
+  z-index: 1;
+  border-color: var(--cor-primaria);
+  opacity: 0.9;
+}
+
+.topo {
+  display: flex;
+  gap: var(--espaco-1);
+  align-items: center;
+}
+
+.alca,
+.mais {
+  flex: none;
+  width: var(--alvo-toque);
+  min-height: var(--alvo-toque);
+  border: 0;
+  border-radius: var(--raio-controle);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.mais {
+  font-size: 1.25rem;
+}
+
+.texto {
+  flex: 1;
+  min-width: 0;
+  padding-block: var(--espaco-1);
+  overflow-wrap: anywhere;
+}
+
+.texto h3 {
+  margin: 0;
+  color: var(--cor-titulo, inherit);
+  font-size: 0.9375rem;
+}
+
+.descricao {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--cor-descricao, inherit);
+  font-size: 0.8125rem;
+  white-space: pre-line;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.prazo {
+  display: inline-block;
+  margin-top: var(--espaco-1);
+  padding-inline: var(--espaco-2);
+  border-radius: 1rem;
+  border: 1px solid currentcolor;
+  color: var(--cor-prazo, inherit);
+  font-size: 0.8125rem;
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+  padding: var(--espaco-1);
+}
+
+.controles button {
+  flex: 1;
+  padding-inline: var(--espaco-2);
+}
+
+.seletor,
+.etapa input {
+  min-height: var(--alvo-toque);
+  padding-inline: var(--espaco-2);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-controle);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font: inherit;
+}
+
+.seletor {
+  width: 100%;
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.grupo legend {
+  margin-bottom: var(--espaco-2);
+  font-weight: 700;
+}
+
+.grupo p {
+  color: var(--cor-texto-secundario);
+  font-size: 0.875rem;
+}
+
+.escolha {
+  display: flex;
+  gap: var(--espaco-2);
+  align-items: center;
+  min-height: var(--alvo-toque);
+}
+
+.etapa {
+  display: flex;
+  gap: var(--espaco-1);
+}
+
+.etapa input {
+  flex: 1;
+  min-width: 0;
+}
+
+.etapa button,
+.adicionar {
+  min-width: 2.5rem;
+  min-height: var(--alvo-toque);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-controle);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  cursor: pointer;
+}
+
+.etapa button:disabled,
+.adicionar:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cor {
+  flex: none;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  padding: 2px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-controle);
+  background: var(--cor-superficie);
+  cursor: pointer;
+}
+
+.etapa .cor {
+  flex: none;
+  width: var(--alvo-toque);
+  padding: 2px;
+}
+
+.linhaCor {
+  display: flex;
+  gap: var(--espaco-2);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.linhaCor label {
+  display: flex;
+  gap: var(--espaco-2);
+  align-items: center;
+}
+
+.linhaCor span {
+  color: var(--cor-texto-secundario);
+  font-size: 0.875rem;
+}

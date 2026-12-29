@@ -19,9 +19,11 @@ Só a versão mais recente (branch `main`) recebe correções de segurança.
 
 ## Escopo
 
-A Grade roda 100% no navegador, sem servidor, conta de usuário ou telemetria. Os dados ficam no
-próprio dispositivo (IndexedDB). São relevantes, por exemplo:
+A Grade roda no navegador e tem um servidor próprio para as contas. O conteúdo dos estudos fica no
+próprio dispositivo (IndexedDB) e não há telemetria. São relevantes, por exemplo:
 
+- acesso à conta de outra pessoa, falhas de sessão ou no link de troca de senha;
+- injeção de cabeçalhos ou de destinatários no envio de e-mail;
 - XSS em nomes, textos e questões digitados ou importados;
 - falhas na validação de arquivos importados e de áudios gravados;
 - envio de dados para fora do navegador;

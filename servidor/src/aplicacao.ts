@@ -73,11 +73,19 @@ export interface Opcoes {
   /** Pasta do aplicativo compilado. */
   estaticos: string;
   origem: string;
+  /** false quando se sabe que nenhum e-mail sai daqui. */
+  emailDisponivel?: () => boolean;
   /** Multiplica os limites de uso, para os testes. */
   folga?: number;
 }
 
-export function criarAplicacao({ contas, estaticos, origem, folga = 1 }: Opcoes) {
+export function criarAplicacao({
+  contas,
+  estaticos,
+  origem,
+  emailDisponivel = () => true,
+  folga = 1,
+}: Opcoes) {
   const porQuem = limite(30 * folga, 15 * 60_000);
   const porEmail = limite(10 * folga, 15 * 60_000);
   const trocasPorEmail = limite(3 * folga, 60 * 60_000);
@@ -149,6 +157,10 @@ export function criarAplicacao({ contas, estaticos, origem, folga = 1 }: Opcoes)
       resposta.setHeader('set-cookie', cookie('', 0));
       responder(resposta, 204);
     } else if (caminho === '/api/esqueci') {
+      // Vale para qualquer endereço, então não revela quem tem conta.
+      if (!emailDisponivel()) {
+        throw new Recusa(503, 'O envio de e-mail está indisponível no momento.');
+      }
       // Passou do limite: responde igual, sem enviar.
       if (trocasPorEmail(lerEmail(corpo.email))) contas.pedirTroca(corpo);
       responder(resposta, 204);

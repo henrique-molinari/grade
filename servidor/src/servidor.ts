@@ -26,8 +26,11 @@ const correio = abrirCorreio(banco, {
 const contas = await abrirContas(banco, correio, origem);
 await contas.garantirContaDeTeste();
 
+let emailSai = true;
+
 criarAplicacao({
   contas,
+  emailDisponivel: () => emailSai,
   estaticos: env('STATIC_DIR', './dist'),
   origem,
   folga: Number(env('FOLGA_LIMITES', '1')),
@@ -38,8 +41,9 @@ criarAplicacao({
 
 setInterval(() => void correio.processar(), 30_000).unref();
 
-/** Diz no log se a rede deixa entregar e-mail direto. */
+/** Sem a porta 25 não há entrega direta; confere de novo de tempos em tempos. */
 async function testarPorta25() {
+  let motivo = '';
   try {
     const [mx] = await resolveMx('gmail.com');
     await new Promise<void>((resolver, rejeitar) => {
@@ -51,9 +55,19 @@ async function testarPorta25() {
       });
       socket.once('error', rejeitar);
     });
-    console.log('Porta 25: liberada.');
   } catch (erro) {
-    console.error(`Porta 25: BLOQUEADA (${erro instanceof Error ? erro.message : '?'}).`);
+    const { code, message } = erro as NodeJS.ErrnoException;
+    motivo = code ?? message;
   }
+  if (emailSai !== !motivo || !jaTestou) {
+    console.log(motivo ? `Porta 25: BLOQUEADA (${motivo}).` : 'Porta 25: liberada.');
+  }
+  emailSai = !motivo;
+  jaTestou = true;
 }
-if (!hostTeste) void testarPorta25();
+
+let jaTestou = false;
+if (!hostTeste) {
+  void testarPorta25();
+  setInterval(() => void testarPorta25(), 10 * 60_000).unref();
+}

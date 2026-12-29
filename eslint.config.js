@@ -111,7 +111,7 @@ const mvvm = [
 ];
 
 export default defineConfig(
-  globalIgnores(['docs', 'dist', 'coverage', 'playwright-report', 'test-results']),
+  globalIgnores(['docs', 'e2e/.sessao', 'dist', 'coverage', 'playwright-report', 'test-results']),
   js.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],
@@ -125,8 +125,17 @@ export default defineConfig(
     extends: [reactHooks.configs.flat.recommended],
     languageOptions: { globals: globals.browser },
   },
-  { files: ['*.js', 'scripts/**/*.mjs'], languageOptions: { globals: globals.node } },
+  { files: ['*.js', '{scripts,e2e}/**/*.mjs'], languageOptions: { globals: globals.node } },
   { rules: { eqeqeq: 'error', 'no-console': 'error', 'no-eval': 'error' } },
+  // O servidor registra no log o que acontece.
+  { files: ['servidor/**/*.ts'], rules: { 'no-console': 'off' } },
+  {
+    files: ['servidor/testes/**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-floating-promises': 'off',
+      '@typescript-eslint/no-non-null-assertion': 'off',
+    },
+  },
   mvvm,
   prettier,
 );

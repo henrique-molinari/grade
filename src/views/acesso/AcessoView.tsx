@@ -9,7 +9,8 @@ import { Logo } from '@/views/comum/Logo';
 import estilos from './Acesso.module.css';
 
 export function AcessoView() {
-  const { erro, ocupado, limparErro, entrar, cadastrar, contaDeTeste } = useAcesso();
+  const { erro, ocupado, limparErro, entrar, cadastrar, contaDeTeste, pedirTroca } = useAcesso();
+  const [aviso, definirAviso] = useState('');
   const [criando, definirCriando] = useState(false);
   const [nome, definirNome] = useState('');
   const [email, definirEmail] = useState('');
@@ -77,16 +78,13 @@ export function AcessoView() {
               }}
             />
           )}
-          {criando && (
-            <p className={estilos.apoio}>
-              Pelo menos {SENHA_MINIMA} caracteres. Não há como recuperar a senha.
-            </p>
-          )}
+          {criando && <p className={estilos.apoio}>Pelo menos {SENHA_MINIMA} caracteres.</p>}
           {(erro ?? diferentes) && (
             <p role="alert" className={estilos.erro}>
               {diferentes ? 'As senhas não são iguais.' : erro}
             </p>
           )}
+          {aviso && <p role="status">{aviso}</p>}
           <button type="submit" className={botoes.principal} disabled={ocupado}>
             {ocupado ? 'Aguarde…' : criando ? 'Criar conta' : 'Entrar'}
           </button>
@@ -107,10 +105,30 @@ export function AcessoView() {
             </button>
           )}
         </form>
+        {!criando && (
+          <button
+            type="button"
+            className={estilos.alternar}
+            disabled={ocupado}
+            onClick={() => {
+              definirAviso('');
+              void pedirTroca(email).then((aceito) => {
+                if (aceito) {
+                  definirAviso(
+                    'Se houver uma conta com este e-mail, o link para trocar a senha foi enviado. Confira também o spam.',
+                  );
+                }
+              });
+            }}
+          >
+            Esqueci a senha
+          </button>
+        )}
         <button
           type="button"
           className={estilos.alternar}
           onClick={() => {
+            definirAviso('');
             definirCriando(!criando);
             definirDiferentes(false);
             limparErro();
@@ -118,7 +136,7 @@ export function AcessoView() {
         >
           {criando ? 'Já tenho conta' : 'Criar uma conta'}
         </button>
-        <p className={estilos.nota}>A conta e os dados ficam só neste aparelho.</p>
+        <p className={estilos.nota}>Suas matérias e materiais ficam neste aparelho.</p>
       </div>
     </main>
   );

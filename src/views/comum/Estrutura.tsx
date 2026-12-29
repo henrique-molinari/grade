@@ -1,6 +1,7 @@
-import { Link, NavLink, Outlet } from 'react-router';
+import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useSessao } from '@/viewmodels/useSessao';
 import { AcessoView } from '@/views/acesso/AcessoView';
+import { RedefinirView } from '@/views/acesso/RedefinirView';
 import { AvisoAtualizacao } from './AvisoAtualizacao';
 import { BotaoTema } from './BotaoTema';
 import estilos from './Estrutura.module.css';
@@ -9,6 +10,17 @@ import { Logo } from './Logo';
 
 export function Estrutura() {
   const { conta, sair } = useSessao();
+  const { pathname, hash } = useLocation();
+
+  // O link do e-mail vale com ou sem alguém conectado.
+  if (pathname === '/redefinir') {
+    return (
+      <>
+        <RedefinirView chave={hash.slice(1)} />
+        <AvisoAtualizacao />
+      </>
+    );
+  }
 
   // Sem conta, nenhuma rota é montada e nenhum dado é lido.
   if (!conta) {

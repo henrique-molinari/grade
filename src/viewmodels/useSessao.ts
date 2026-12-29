@@ -9,12 +9,20 @@ export function useSessao() {
 
   useEffect(() => observarSessao(pagina.recarregar), []);
 
+  const temConta = conta !== null;
+  useEffect(() => {
+    if (!temConta) return;
+    void repositorioContas.sessaoValida().then((valida) => {
+      if (!valida) pagina.irAoInicio();
+    });
+  }, [temConta]);
+
   return {
     conta: conta && { nome: conta.nome, email: conta.email },
     sair: () => {
-      repositorioContas.sair();
-      pagina.irAoInicio();
+      void repositorioContas.sair().then(pagina.irAoInicio);
     },
+    irAoInicio: pagina.irAoInicio,
   };
 }
 
@@ -49,6 +57,10 @@ export function useAcesso() {
       if (await tentar(() => repositorioContas.cadastrar(dados))) pagina.recarregar();
     },
     /** Devolve as credenciais para preencher o formulário, ou null se não deu para preparar. */
+    /** true quando o pedido foi aceito (o e-mail só sai se a conta existir). */
+    pedirTroca: (email: string) => tentar(() => repositorioContas.pedirTrocaDeSenha(email)),
+    redefinir: (chave: string, senha: string) =>
+      tentar(() => repositorioContas.redefinirSenha(chave, senha)),
     contaDeTeste: async () =>
       (await tentar(repositorioContas.prepararContaDeTeste)) ? CONTA_TESTE : null,
   };

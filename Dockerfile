@@ -5,7 +5,14 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM docker.io/nginxinc/nginx-unprivileged:1.29-alpine
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/dist /usr/share/nginx/html
+# O servidor não tem dependências: roda direto no Node.
+FROM docker.io/library/node:24-alpine
+WORKDIR /app
+COPY servidor/package.json ./
+COPY servidor/src ./src
+COPY --from=build /app/dist ./dist
+ENV PORT=8080 DATA_DIR=/data STATIC_DIR=/app/dist NODE_ENV=production
+RUN mkdir /data && chown node:node /data
+USER node
 EXPOSE 8080
+CMD ["node", "src/servidor.ts"]

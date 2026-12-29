@@ -4,8 +4,8 @@ const MENSAGENS = {
   cota: 'Não há espaço livre neste navegador. Exclua materiais ou libere espaço e tente de novo.',
   indisponivel:
     'Não foi possível acessar os dados deste navegador. Recarregue a página e confira se o armazenamento está permitido (a navegação privada pode bloqueá-lo).',
-  emailEmUso: 'Já existe uma conta com este e-mail neste aparelho.',
-  credenciais: 'E-mail ou senha incorretos.',
+  semServidor: 'Não foi possível falar com o servidor. Confira a internet e tente de novo.',
+  recusado: 'O pedido foi recusado.',
   dadoInvalido: 'Os dados são inválidos.',
   naoEncontrado: 'Este item não existe mais.',
   materiaInexistente: 'Esta matéria não existe mais.',

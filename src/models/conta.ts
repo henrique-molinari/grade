@@ -20,17 +20,20 @@ export const esquemaNovaConta = z.strictObject({
   senha: esquemaSenha,
 });
 
-/** Conta guardada neste aparelho; a senha em si nunca é gravada. */
-export const esquemaConta = z.strictObject({
+/** Conta como o servidor a devolve. */
+export const esquemaContaDoServidor = z.object({
   id: esquemaId,
   nome: textoObrigatorio('Nome', 60),
   email: esquemaEmail,
-  sal: z.string(),
-  hash: z.string(),
+});
+
+/** O que o aparelho lembra de cada conta: nunca a senha nem o hash. */
+export const esquemaConta = esquemaContaDoServidor.extend({
   /** Nome do banco com os dados desta conta. */
   banco: z.string(),
 });
 
+export type ContaDoServidor = z.infer<typeof esquemaContaDoServidor>;
 export type Conta = z.infer<typeof esquemaConta>;
 export type NovaConta = z.infer<typeof esquemaNovaConta>;
 

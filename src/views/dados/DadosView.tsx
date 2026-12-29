@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { type Analise, useCopia } from '@/viewmodels/useCopia';
+import { ContaDaPessoa } from './ContaDaPessoa';
 import { useTituloPagina } from '@/viewmodels/useTituloPagina';
 import botoes from '@/views/comum/Botao.module.css';
 import { Dialogo } from '@/views/comum/Dialogo';
@@ -25,7 +26,10 @@ export function DadosView() {
   return (
     <div className={estilos.pagina}>
       <h1>Seus dados</h1>
-      <p>Tudo fica só neste navegador. Guarde uma cópia para não perder o que já fez.</p>
+      <p>
+        Suas matérias e materiais ficam só neste navegador. Guarde uma cópia para não perder o que
+        já fez.
+      </p>
       {erro && (
         <p role="alert" className={lista.alerta}>
           {erro}
@@ -66,6 +70,7 @@ export function DadosView() {
           />
         </label>
       </section>
+      <ContaDaPessoa />
       {analise && <Confirmacao analise={analise} importar={importar} aoFechar={cancelar} />}
     </div>
   );
